@@ -18,7 +18,8 @@ try {
   await admin.$executeRawUnsafe(`CREATE DATABASE "${databaseName}"`); created = true;
   const env = { ...process.env, DATABASE_URL: target.toString(), MEMBERSHIP_TEST_DATABASE_URL: target.toString(), DATA_RETENTION_ENABLED: "false", TRIAL_PROGRAM_ENABLED: "false" };
   await run(["node_modules/prisma/build/index.js", "migrate", "deploy"], env);
-  await run(["node_modules/vitest/vitest.mjs", "run", "tests/unit/membership-postgres.test.ts", "--reporter=dot"], env);
+  const suite=process.argv.includes("--stripe")?"tests/unit/stripe-postgres.test.ts":"tests/unit/membership-postgres.test.ts";
+  await run(["node_modules/vitest/vitest.mjs", "run", suite, "--reporter=dot"], env);
 } finally {
   if (created) {
     if (target.hostname !== adminUrl.hostname || target.pathname !== `/${databaseName}` || !/^qiaoshen_membership_\d+_test$/.test(databaseName)) throw Error("Unsafe fixture cleanup target");

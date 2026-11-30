@@ -6,7 +6,7 @@ import { useLocale } from "next-intl";
 
 /** Closing the dialog never mounts a protected runner or enables its actions. */
 export function MembershipRequired({ expiredPlan, offer, overlayKey, dialogOnly = false }: {
-  expiredPlan?: "trial" | "season_pass"; offer: { priceFen: number; months: number }; overlayKey?: string; dialogOnly?: boolean;
+  expiredPlan?: "trial" | "season_pass"; offer: { priceFen: number; months: number;checkoutEnabled?:boolean }; overlayKey?: string; dialogOnly?: boolean;
 }) {
   const en = useLocale() === "en";
   const dialog = useRef<HTMLDialogElement>(null);
@@ -29,13 +29,13 @@ export function MembershipRequired({ expiredPlan, offer, overlayKey, dialogOnly 
     {!overlayKey && !dialogOnly && <>
       <h1 className="text-2xl font-semibold">{en ? "Practice access" : "练习权限"}</h1>
       <p className="mt-4 leading-relaxed">{message}</p>
-      <p className="mt-3 text-sm">{en ? "Payments are not enabled. Purchases are currently unavailable." : "支付尚未开通，暂不可购买。"}</p>
+      {!offer.checkoutEnabled&&<p className="mt-3 text-sm">{en ? "Payments are not enabled. Purchases are currently unavailable." : "支付尚未开通，暂不可购买。"}</p>}
       <div className="mt-6 flex flex-wrap gap-5"><Link href="/pricing" className="underline">{en ? "View Exam Season Pass" : "查看考季卡"}</Link><Link href="/account" className="underline">{en ? "Account and records" : "账号与历史记录"}</Link></div>
     </>}
     <dialog ref={dialog} aria-labelledby="membership-required-title" className="m-auto max-w-lg border border-black/20 bg-[#f7f6f2] p-7 text-[#101817] backdrop:bg-black/40">
       <h2 id="membership-required-title" className="text-xl font-semibold">{en ? "Continue practising" : "继续练习"}</h2>
       <p className="mt-4 leading-relaxed">{message}</p>
-      <p className="mt-3 text-sm">{en ? "Payments are not enabled. Purchases are currently unavailable." : "支付尚未开通，暂不可购买。"}</p>
+      {!offer.checkoutEnabled&&<p className="mt-3 text-sm">{en ? "Payments are not enabled. Purchases are currently unavailable." : "支付尚未开通，暂不可购买。"}</p>}
       <div className="mt-6 flex flex-wrap gap-3"><Link href="/pricing" className="inline-flex min-h-11 items-center bg-[#101817] px-5 text-white">{en ? "Buy Exam Season Pass" : "购买考季卡"}</Link><button type="button" className="min-h-11 border border-black/20 px-5" onClick={() => dialog.current?.close()}>{en ? "Not now" : "暂不购买"}</button></div>
     </dialog>
   </section>;

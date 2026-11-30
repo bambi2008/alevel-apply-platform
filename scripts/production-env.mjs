@@ -1,4 +1,5 @@
 import path from "node:path";
+import { checkoutEnabled } from "../lib/payments/environment.mjs";
 
 const PLACEHOLDERS = new Set([
   "change-me",
@@ -91,7 +92,7 @@ export function validateProductionEnv(env = process.env) {
   }
 
   if (env.AI_ENABLED === "true" && !env.DEEPSEEK_API_KEY) errors.push("DEEPSEEK_API_KEY is required when AI_ENABLED=true");
-  if (env.PAYMENTS_ENABLED === "true") errors.push("Payments are unavailable in V5; PAYMENTS_ENABLED must remain false");
+  if (env.PAYMENTS_ENABLED === "true"&&!checkoutEnabled({...env,NODE_ENV:"production"})) errors.push("Enabled payments require complete matching Stripe configuration; test checkout is restricted to Beta");
   if (env.EMAIL_DRIVER !== "resend") {
     errors.push("EMAIL_DRIVER must be resend so password recovery works in production");
   } else {

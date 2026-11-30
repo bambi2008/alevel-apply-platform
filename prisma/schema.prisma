@@ -46,6 +46,7 @@ model User {
   teachingReviews        QuestionDraftRecord[]   @relation("QuestionDraftTeachingReviewer")
   betaInvite             BetaInvite?
   membership             Membership?
+  membershipGrants       MembershipGrant[]
   studyAttempts          StudyAttempt[]
   paymentOrders          PaymentOrder[]
   createdAt              DateTime                @default(now())
@@ -90,6 +91,16 @@ model PaymentOrder {
   status           PaymentOrderStatus @default(pending)
   provider         String
   providerChargeId String?
+  currency         String             @default("cny")
+  checkoutSessionId String?            @unique
+  stripeAccountId  String?
+  checkoutUrl      String?
+  refundedAmountFen Int               @default(0)
+  disputeStatus    String             @default("none")
+  disputeVersion   Int                @default(0)
+  reviewRequired   Boolean            @default(false)
+  paymentDataConsentAt DateTime?
+  grant            MembershipGrant?
   payway           String
   agreedAt         DateTime
   termsVersion     String
@@ -104,6 +115,30 @@ model PaymentOrder {
   @@unique([provider, providerChargeId])
   @@index([userId, createdAt])
   @@index([status, paidAt])
+}
+
+// Separate entitlement intervals let a refund revoke its own order without
+// deleting a trial, historical access or another paid order's interval.
+model MembershipGrant {
+  id        String         @id
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderId   String?        @unique
+  order     PaymentOrder?  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  plan      MembershipPlan
+  startsAt  DateTime
+  endsAt    DateTime
+  revokedAt DateTime?
+  createdAt DateTime       @default(now())
+
+  @@index([userId, startsAt, endsAt])
+}
+
+// Keep only event identifiers, never the full payment/customer payload.
+model StripeEventReceipt {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
 }
 
 model PaymentComplaint {

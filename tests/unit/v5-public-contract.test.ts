@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("next-intl/server", () => ({ setRequestLocale: vi.fn() }));
-vi.mock("@/i18n/navigation", () => ({ Link: ({ href, children, ...props }: { href: string; children: import("react").ReactNode }) => createElement("a", { href, ...props }, children) }));
+vi.mock("@/i18n/navigation", () => ({ useRouter:()=>({push:vi.fn()}), Link: ({ href, children, ...props }: { href: string; children: import("react").ReactNode }) => createElement("a", { href, ...props }, children) }));
 import PricingPage from "../../app/[locale]/pricing/page";
 import PurchasePage from "../../app/[locale]/purchase/page";
 import PurchaseNoticePage from "../../app/[locale]/purchase/notice/page";

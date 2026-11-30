@@ -32,7 +32,7 @@ describe("production environment validation", () => {
   });
 
   it("refuses payment activation and requires a trial key for the default programme", () => {
-    expect(validateProductionEnv({ ...valid, PAYMENTS_ENABLED: "true" }).errors).toContain("Payments are unavailable in V5; PAYMENTS_ENABLED must remain false");
+    expect(validateProductionEnv({ ...valid, PAYMENTS_ENABLED: "true" }).errors.join(" ")).toContain("matching Stripe configuration");
     expect(validateProductionEnv({ ...valid, TRIAL_PROGRAM_ENABLED: undefined }).errors.join(" ")).toContain("TRIAL_DEDUP_SECRET");
   });
 

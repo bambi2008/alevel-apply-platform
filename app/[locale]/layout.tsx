@@ -16,7 +16,7 @@ import { isConfiguredAdmin } from "@/lib/admin/allowlist";
 import { MembershipExpiryBanner } from "@/components/membership-expiry-banner";
 import { MembershipRequired } from "@/components/membership-required";
 import { membershipAccess } from "@/lib/membership/access";
-import { seasonPassOffer } from "@/lib/membership/config";
+import { membershipOffer as seasonPassOffer } from "@/lib/membership/public-offer";
 import "../globals.css";
 
 export async function generateMetadata({

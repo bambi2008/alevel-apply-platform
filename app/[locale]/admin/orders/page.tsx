@@ -13,7 +13,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
   const [rows, revenue] = await Promise.all([
     db.paymentOrder.findMany({
       where: orderFilter(query), orderBy: { createdAt: "desc" }, take: 100,
-      select: { id: true, outTradeNo: true, amountFen: true, status: true, createdAt: true, testPayment: true,
+      select: { id: true, outTradeNo: true, amountFen: true, status: true, createdAt: true, testPayment: true,refundedAmountFen:true,disputeStatus:true,reviewRequired:true,
         user: { select: { email: true } }, _count: { select: { complaints: true } } },
     }),
     paymentRevenue(),
@@ -24,7 +24,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
   const get = (key: string) => typeof query[key] === "string" ? query[key] : undefined;
   return <section>
     <h1 className="text-2xl font-semibold">{en ? "Orders" : "订单管理"}</h1>
-    <p className="mt-3 text-sm">{en ? "Confirmed payments (Beijing time, excluding tests)" : "已确认收款（北京时间，测试单另计）"}</p>
+    <p className="mt-3 text-sm">{en ? "Paid-order amounts by payment date, less recorded refunds; excludes test orders, processor fees and dispute debits" : "按付款日期统计已付订单金额，扣除已同步退款；不含测试单、通道费及争议扣款"}</p>
     <p className="mt-2">{en ? "Today" : "今日"} ¥{(revenue.today / 100).toFixed(2)} · {en ? "This month" : "本月"} ¥{(revenue.month / 100).toFixed(2)}</p>
     <form className="my-6 flex flex-wrap items-end gap-3">
       <label className="text-sm">{en ? "Order number or email" : "订单号或邮箱"}<input className="input mt-1" name="q" defaultValue={get("q")} maxLength={200} /></label>
@@ -39,12 +39,13 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
     <a className="inline-flex min-h-11 items-center text-sm underline" href={`/api/admin/orders?${queryText}`} download>{en ? "Export orders CSV" : "导出订单 CSV"}</a>
     <div className="mt-2 overflow-x-auto">
       <table className="w-full whitespace-nowrap text-left text-sm">
-        <thead><tr>{(en ? ["Order", "Account", "Amount", "Status", "Created"] : ["订单", "账号", "金额", "状态", "创建时间"]).map(title => <th key={title} className="p-3">{title}</th>)}</tr></thead>
+        <thead><tr>{(en ? ["Order", "Account", "Amount", "Status", "Refund / dispute", "Created"] : ["订单", "账号", "金额", "状态", "退款 / 争议", "创建时间"]).map(title => <th key={title} className="p-3">{title}</th>)}</tr></thead>
         <tbody>{rows.map(row => <tr key={row.id} className="border-t border-black/15">
           <th scope="row" className="p-3"><Link className="underline" href={`/admin/orders/${row.id}`}>{row.outTradeNo}</Link></th>
           <td className="p-3">{row.user?.email ?? "—"}</td><td className="p-3">¥{(row.amountFen / 100).toFixed(2)}</td>
           <td className="p-3">{statuses.find(([id]) => id === row.status)?.[en ? 2 : 1]}{row.testPayment && (en ? " · Test" : " · 测试")}
             {row._count.complaints > 0 && <span className="ml-2 font-semibold text-red-800">{en ? "Complaint" : "投诉"}</span>}</td>
+          <td className="p-3">{row.refundedAmountFen>0&&`${en?"Refund":"退款"} ¥${row.refundedAmountFen/100} `}{row.disputeStatus!=="none"&&`${en?"Dispute":"争议"}: ${row.disputeStatus} `}{row.reviewRequired&&(en?"Review required":"待人工复核")}</td>
           <td className="p-3">{format.format(row.createdAt)}</td>
         </tr>)}</tbody>
       </table>

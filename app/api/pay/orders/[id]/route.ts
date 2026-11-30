@@ -3,6 +3,9 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { privateNoStore, sameOriginWrite } from "@/lib/security/json-request";
 import { publicOrder } from "@/lib/payments/orders";
+import { stripeConfiguration } from "@/lib/payments/config";
+import { reconcileStripeOrder } from "@/lib/payments/reconcile";
+import { consumePersistentRateLimit, rateLimitKey } from "@/lib/security/rate-limit";
 
 type Context = { params: Promise<{ id: string }> };
 function respond(value: unknown, status = 200) {
@@ -27,5 +30,11 @@ export async function POST(request: NextRequest, context: Context) {
   const originError = sameOriginWrite(request);
   if (originError) return originError;
   const result = await ownOrder(context);
-  return result.error ?? respond({ error: "payments_disabled" }, 503);
+  if(result.error)return result.error;
+  const order=result.order!;
+  if(order.provider!=="stripe"||!stripeConfiguration().configured)return respond({error:"payments_disabled"},503);
+  const limit=await consumePersistentRateLimit(rateLimitKey("stripe-reconcile",order.id),{limit:10,windowMs:60_000});
+  if(!limit.allowed)return respond({error:"rate_limited"},429);
+  try {return respond(publicOrder((await reconcileStripeOrder(order.id))??order));}
+  catch {return respond({error:"payment_check_unavailable"},503)}
 }

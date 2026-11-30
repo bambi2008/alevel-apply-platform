@@ -5,7 +5,7 @@ import { MembershipRequired } from "@/components/membership-required";
 import { ExamScopeNote } from "@/components/exam-scope-note";
 import { auth } from "@/auth";
 import { membershipAccess } from "@/lib/membership/access";
-import { seasonPassOffer } from "@/lib/membership/config";
+import { membershipOffer as seasonPassOffer } from "@/lib/membership/public-offer";
 import { getTestById } from "@/lib/tests";
 import { getReleasedPracticeQuestions } from "@/lib/tests/practice-banks";
 import { assessSyllabusCandidate } from "@/lib/tests/syllabus-policy";

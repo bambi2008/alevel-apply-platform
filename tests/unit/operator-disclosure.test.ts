@@ -32,6 +32,6 @@ describe("owner-confirmed company and data responsibility", () => {
   it("uses the exact company names the owner confirmed on November 30", () => {
     expect(PUBLIC_OPERATOR_NAME).toBe("香港迷你森科技國際有限公司");
     expect(PUBLIC_OPERATOR_NAME_EN).toBe("HK MiniJungle Technology International Limited");
-    expect(LEGAL_VERSION).toBe("2026-11-28");
+    expect(LEGAL_VERSION).toBe("2026-11-30");
   });
 });

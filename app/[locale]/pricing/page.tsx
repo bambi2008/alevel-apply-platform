@@ -4,6 +4,7 @@ import { seasonPassOffer } from "@/lib/membership/config";
 import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_HREF } from "@/lib/site-config";
 import { PurchaseAgreement } from "@/components/purchase-agreement";
 import { CompanyDisclosure } from "@/components/company-disclosure";
+import { checkoutEnabled, PURCHASE_TERMS_VERSION } from "@/lib/payments/config";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -15,10 +16,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const en = locale === "en";
   const offer = seasonPassOffer();
+  const enabled=checkoutEnabled();
   return <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
     <h1 className="text-3xl font-semibold">{en ? "Plans" : "套餐说明"}</h1>
     <p role="status" className="mt-4 border-l-2 border-black/40 pl-4 text-sm">
-      {en ? "Payments are not enabled. Purchases are currently unavailable." : "支付尚未开通，暂不可购买。"}
+      {enabled?(en?"Secure checkout with Stripe. One-time payment.":"通过 Stripe 安全付款，一次性购买。"):(en ? "Payments are not enabled. Purchases are currently unavailable." : "支付尚未开通，暂不可购买。")}
     </p>
     <p className="mt-4 max-w-3xl text-sm leading-7 text-neutral-600">
       {en ? "A practice tool for high-school A Level students, with A Level, competitions, university admissions test and personal statement practice. Interviews are in development." : "面向高中阶段（A Level）学生的练习工具，覆盖 A Level、竞赛、大学入学考试与文书练习。面试功能开发中。"}
@@ -42,7 +44,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           {en ? "The Exam Season Pass is a digital service. Purchases are non-refundable. There is no automatic debit. We will remind you before expiry, and you can choose whether to renew." : "考季卡为数字服务，售出后不退款。不会自动扣款；到期前我们会提醒你，你可以自己选择是否续费。"}
         </p>
         <p className="mt-2 text-xs leading-6 text-neutral-600">{en ? "Applicable statutory rights and remedies for unavailable services remain in effect." : "适用法律另有规定或服务无法提供的情形按适用规则处理。"}</p>
-        <PurchaseAgreement en={en} />
+        <PurchaseAgreement en={en} enabled={enabled} termsVersion={PURCHASE_TERMS_VERSION} />
       </section>
     </div>
     <section className="mt-9 border-t border-black/20 pt-5 text-sm leading-7 text-neutral-600">

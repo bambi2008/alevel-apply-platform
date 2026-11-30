@@ -25,6 +25,10 @@ export default async function AdminOrderDetail({ params }: { params: Promise<{ l
         [en ? "Agreed (Beijing time)" : "同意时间（北京时间）", date.format(order.agreedAt)],
         [en ? "Agreement version" : "协议版本", order.termsVersion],
         [en ? "Provider charge" : "支付流水", order.providerChargeId],
+        [en ? "Checkout session" : "Stripe 收银台编号", order.checkoutSessionId],
+        [en ? "Recorded refund" : "已同步退款", `¥${order.refundedAmountFen/100}`],
+        [en ? "Dispute" : "争议", order.disputeStatus],
+        [en ? "Review required" : "待人工复核", order.reviewRequired?(en?"Yes":"是"):(en?"No":"否")],
         [en ? "Payment confirmed" : "确认付款", order.paidAt && date.format(order.paidAt)],
         [en ? "Expiry when credited" : "开通时到期日", order.membershipEndsAt && date.format(order.membershipEndsAt)],
       ].map(([key, value]) => <div key={key} className="contents"><dt className="font-semibold">{key}</dt><dd className="break-all">{value ?? "—"}</dd></div>)}

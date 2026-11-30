@@ -11,7 +11,7 @@ import { getQuantitativeInterviewPapers } from "@/lib/interview/quantitative-int
 import { auth } from "@/auth";
 import { membershipAccess } from "@/lib/membership/access";
 import { MembershipRequired } from "@/components/membership-required";
-import { seasonPassOffer } from "@/lib/membership/config";
+import { membershipOffer as seasonPassOffer } from "@/lib/membership/public-offer";
 
 export default async function SubjectPage({
   params,

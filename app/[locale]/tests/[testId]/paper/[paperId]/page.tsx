@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { auth } from "@/auth";
 import { membershipAccess } from "@/lib/membership/access";
-import { seasonPassOffer } from "@/lib/membership/config";
+import { membershipOffer as seasonPassOffer } from "@/lib/membership/public-offer";
 import { getMockPaper } from "@/lib/tests/mock-papers";
 import { getCurrentP3PaperId } from "@/lib/tests/mock-papers/caie9709-p3-written-papers";
 import { isReleasedPaper } from "@/lib/tests/syllabus-release";

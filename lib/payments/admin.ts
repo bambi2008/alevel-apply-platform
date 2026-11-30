@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { isConfiguredAdmin } from "@/lib/admin/allowlist";
 import { beijingDay, beijingMonthStart, DAY_MS, parseBeijingDate } from "@/lib/beijing-time";
 import { seasonPassWindow } from "@/lib/membership/policy";
+import { grantCalendarPass } from "@/lib/membership/grants";
 
 export async function paymentAdmin() {
   const user = (await auth())?.user;
@@ -29,9 +30,9 @@ export async function paymentRevenue(client: PrismaClient = db, now = new Date()
   const sum = async (start: Date) => {
     const result = await client.paymentOrder.aggregate({
       where: { status: "paid", testPayment: false, paidAt: { gte: start, lte: now } },
-      _sum: { amountFen: true },
+      _sum: { amountFen: true,refundedAmountFen:true },
     });
-    return result._sum.amountFen ?? 0;
+    return (result._sum.amountFen ?? 0)-(result._sum.refundedAmountFen??0);
   };
   const [today, month] = await Promise.all([sum(beijingDay(now).start), sum(beijingMonthStart(now))]);
   return { today, month };
@@ -49,13 +50,12 @@ export async function extendMembership(input: { actorId: string; userId: string;
   return client.$transaction(async tx => {
     const user = await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`SELECT "id" FROM "User" WHERE "id" = ${input.userId} FOR UPDATE`);
     if (!user.length) return false;
-    const order = await tx.paymentOrder.findFirst({ where: { outTradeNo: input.tradeNo, userId: input.userId, status: "paid", testPayment: false } });
+    const order = await tx.paymentOrder.findFirst({ where: { outTradeNo: input.tradeNo, userId: input.userId, status: "paid", testPayment: false,refundedAmountFen:0,disputeStatus:{in:["none","won","warning_closed"]} } });
     if (!order) return false;
     if (await tx.auditLog.findFirst({ where: { action: "MEMBERSHIP_MANUAL_EXTENSION", actorId: input.actorId, entityId: input.requestId } })) return true;
     const current = await tx.membership.findUnique({ where: { userId: input.userId } });
     const window = seasonPassWindow(current, now, input.months);
-    const data = { ...window, plan: "season_pass" as const, sourceOrderId: order.id };
-    await tx.membership.upsert({ where: { userId: input.userId }, create: { userId: input.userId, ...data }, update: data });
+    await grantCalendarPass(tx,{userId:input.userId,id:`manual:${input.actorId}:${input.requestId}`,months:input.months,now});
     await tx.auditLog.create({
       data: {
         actorId: input.actorId, action: "MEMBERSHIP_MANUAL_EXTENSION", entity: "Membership", entityId: input.requestId,
