@@ -21,7 +21,7 @@ Before/after comparison covers 2,088 current practice questions, 212 registered 
 
 ## Release boundary
 
-V4 is deployed separately to Beta. The owner's V5 observations concern public production, which was still on the earlier revision at the last verified release. V5 changes source in the review branch. Current online content must not be reported as updated before a separately authorized deployment.
+Owner subsequently authorizes GitHub submission and public production deployment. On November 30 at 14:18 Beijing time, production switches from `a09c159` to verified source `4cbe1ce5a21ac9de4d35564833621c585fb2a3a9`, image `sha256:3b064c12a4f488a3aad12dcfe02e1d0b242036f0d519e37314aca74ff4f06d06`. Preflight passes, the encrypted backup is `/backups/20261130T061113Z`, and six additive migrations complete. Production health is 200 with database/storage `ok`. Only app/backup containers are recreated; production PostgreSQL and both Beta database/app container IDs remain unchanged. Beta stays `d3674f8`. The prior image and rollback configuration remain available. Ten bilingual public legal/purchase pages return 200 and identify the company without the former personal-operator text. Checkout remains closed; no Stripe application or payment is submitted.
 
 ## Owner-confirmed identity and retained code
 
