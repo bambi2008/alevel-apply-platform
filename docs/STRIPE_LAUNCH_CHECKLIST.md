@@ -31,6 +31,8 @@ After the API key has been securely placed in the existing protected runtime fil
 
 ## Evidence so far
 
+- Full GitHub [Production check 46400560964](https://github.com/bambi2008/alevel-apply-platform/actions/runs/46400560964) passes both jobs on source `4b8479938dc78a8f47d6a502b84c6c7f1c2f9ffe`: 772 regular cases, 18 real-browser E2E cases, Linux build/image, encrypted recovery and rollback. Ordinary CI skips the 37 opt-in database cases; separate local database evidence is listed below. This does not replace real Stripe sandbox or live merchant acceptance. The owner reports signing in, but the desktop-control runtime still cannot start after restart/reset; the independent browser does not share that session. Do not repeat login requests without first restoring access to the intended browser.
+
 - 18 disposable-PostgreSQL Stripe cases pass, including stale closed-dispute ordering; 18 existing membership/database cases pass (one optional older-client case not rerun).
 - Regular suite: 772 passed, no failures; database cases remain explicitly opt-in. The final focused HTTP/copy checks pass 16 cases.
 - Signature/origin/consent/configuration and existing closed-checkout render checks: 20 passed.
