@@ -303,7 +303,7 @@ export function buildExamPerformanceReport(args: {
   if (timeStatus === "pressured" || diagnosis.breakdown.some((item) => item.code === "rushed")) {
     prescriptions.push({
       id: "timed",
-      title: "完成一组限时节奏训练",
+      title: "完成一组计时节奏训练",
       detail: "按考试平均题时完成 10 道题，记录未答题与最后五分钟的改答质量。",
       href: `/tests/${args.session.testId}/practice?adaptive=1&count=10&timed=1`,
       kind: "timed",

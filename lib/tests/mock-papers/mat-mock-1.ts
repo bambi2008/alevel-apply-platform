@@ -1,7 +1,7 @@
 // MAT 模拟卷一 —— 全新原创题，专供「完整模拟卷」计时考试使用。
 // 对标真实 Oxford MAT 选择部分：25 道五选一（A–E），无负分。真实 MAT 另含 2 道长题（Q26/27），
 // 因模考模块仅支持选择题，长题请到 MAT 练习库（mat.ts 的 Part B / STEP 风格大题）单独训练。
-// 仅以官方结构与考纲做校准，未照搬任何真题。id 前缀 mat-mk1-*。
+// 仅以官方结构与考纲做校准，未照搬任何官方公开历年卷。id 前缀 mat-mk1-*。
 import type { MCQQuestion } from "@/lib/tests/questions/types";
 
 export const MAT_MK1_MCQ: MCQQuestion[] = [

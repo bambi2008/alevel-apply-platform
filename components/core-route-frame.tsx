@@ -41,7 +41,7 @@ function routeLabel(segments: string[]) {
   return "当前工作区";
 }
 
-export function CoreRouteFrame({ children }: { children: ReactNode }) {
+export function CoreRouteFrame({ children, offer }: { children: ReactNode; offer: { priceFen: number; months: number } }) {
   const locale = useLocale();
   const en = locale === "en";
   const pathname = usePathname();
@@ -90,7 +90,7 @@ export function CoreRouteFrame({ children }: { children: ReactNode }) {
           </div>
         </aside>
       ) : null}
-      {feedbackWorkspace && <AiRemaining key={pathname} en={en} />}
+      {feedbackWorkspace && <AiRemaining key={pathname} en={en} offer={offer} />}
       {children}
       <AiPracticeNotice />
     </div>

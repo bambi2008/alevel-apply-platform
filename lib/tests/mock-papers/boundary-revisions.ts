@@ -32,7 +32,7 @@ export function reviseTmuaPapers(papers:MockPaper[]):MockPaper[] {
       usedPrompts.add(prompt(q));
       return {...q,id:`${p.id}-boundary-${mi+1}-${String(qi+1).padStart(2,"0")}`};
     })}));
-    return {...p,id:`${p.id}-boundary`,title:`${p.title} · 范围修订版`,titleEn:`${p.titleEn} · scope revision`,description:"两卷各 20 题、75 分钟。隔离越界题，保留原有合法题并补入同范围题；不是官方真题，不声称官方难度等值。各修订卷可能复用少量替换题。",modules};
+    return {...p,id:`${p.id}-boundary`,title:`${p.title} · 范围修订版`,titleEn:`${p.titleEn} · scope revision`,description:"两卷各 20 题、75 分钟。隔离越界题，保留原有合法题并补入同范围题；题目为原创，不是考试局发布的原卷，不声称官方难度等值。各修订卷可能复用少量替换题。",modules};
   });
 }
 const STEP2_EXTRA=/De Moivre|roots of unity|nth roots|cross product|vector product|plane equation|Maclaurin|polar coordinates|hyperbolic/i;

@@ -1,57 +1,59 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
-const m = vi.hoisted(() => ({ auth: vi.fn(), create: vi.fn(), provider: vi.fn(), checkout: vi.fn(), limit: vi.fn() }));
+const m = vi.hoisted(() => ({ auth: vi.fn(), write: vi.fn(), fetch: vi.fn(), find: vi.fn() }));
 vi.mock("@/auth", () => ({ auth: m.auth }));
-vi.mock("@/lib/db", () => ({ db: {} }));
-vi.mock("@/lib/payments/mianbaoduo", () => ({ getPaymentProvider: m.provider }));
-vi.mock("@/lib/payments/orders", () => ({ createOrder: m.create, publicOrder: (order: unknown) => order }));
-vi.mock("@/lib/security/rate-limit", () => ({ rateLimitKey: (...parts: string[]) => parts.join(":"), consumePersistentRateLimit: m.limit }));
+vi.mock("@/lib/db", () => ({ db: { paymentOrder: { create: m.write, createMany: m.write, update: m.write, findFirst: m.find } } }));
 import { POST } from "@/app/api/pay/orders/route";
+import { GET, POST as recover } from "@/app/api/pay/orders/[id]/route";
 import { PURCHASE_TERMS_VERSION } from "@/lib/payments/config";
 
-const payload = { agreed: true, requestId: "d2b6988f-f907-486a-81fb-871408048c68", termsVersion: PURCHASE_TERMS_VERSION,
-  offer: "39900:3", channel: "alipay", locale: "en" };
-function request(body: unknown) {
+function request(body: unknown, origin = "https://example.test") {
   return new NextRequest("https://example.test/api/pay/orders", { method: "POST", headers: {
-    origin: "https://example.test", "content-type": "application/json", "user-agent": "iPhone Mobile",
+    origin, "content-type": "application/json",
   }, body: JSON.stringify(body) });
 }
 beforeEach(() => {
   vi.resetAllMocks();
-  for (const [key, value] of Object.entries({ APP_ORIGIN: "https://example.test", PAYMENTS_ENABLED: "true", PAYMENTS_ADMIN_ONLY: "false",
-    PAYMENT_PROVIDER: "mianbaoduo", MBD_APP_ID: "fixture", MBD_APP_KEY: "fixture", SEASON_PASS_PRICE_FEN: "39900", SEASON_PASS_MONTHS: "3" })) vi.stubEnv(key, value);
-  m.auth.mockResolvedValue({ user: { id: "fixture-user", role: "STUDENT" } });
-  m.provider.mockReturnValue({ createPayment: m.checkout });
-  m.create.mockResolvedValue({ created: true, order: { id: "fixture-order", amountFen: 39900, outTradeNo: "qs" + "1".repeat(28) } });
-  m.checkout.mockResolvedValue({ channel: "alipay", action: "https://openapi.alipay.com/gateway.do", fields: [] });
-  m.limit.mockResolvedValue({ allowed: true });
+  vi.stubEnv("APP_ORIGIN", "https://example.test");
+  vi.stubEnv("PAYMENTS_ENABLED", "true");
+  vi.stubGlobal("fetch", m.fetch);
+  m.auth.mockResolvedValue({ user: { id: "fixture-user", role: "ADMIN" } });
 });
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
-describe("checkout server agreement", () => {
-  it("requires explicit agreement and rejects an extra client amount", async () => {
-    expect((await POST(request({ ...payload, agreed: false }))).status).toBe(400);
-    expect((await POST(request({ ...payload, amountFen: 1 }))).status).toBe(400);
-    expect(m.create).not.toHaveBeenCalled();
-    expect(m.checkout).not.toHaveBeenCalled();
+describe("V5 closed checkout", () => {
+  it("requires current, explicit consent even though no order can be created", async () => {
+    for (const body of [{ agreed: false, termsVersion: PURCHASE_TERMS_VERSION }, { agreed: true, termsVersion: "old" }, { agreed: true, termsVersion: PURCHASE_TERMS_VERSION, amountFen: 1 }]) {
+      expect((await POST(request(body))).status).toBe(400);
+    }
+    expect(m.write).not.toHaveBeenCalled();
+    expect(m.fetch).not.toHaveBeenCalled();
   });
-  it("rejects a stale displayed price or agreement version", async () => {
-    expect((await POST(request({ ...payload, offer: "1:3" }))).status).toBe(409);
-    expect((await POST(request({ ...payload, termsVersion: "old" }))).status).toBe(409);
-    expect(m.create).not.toHaveBeenCalled();
+  it("stays closed for an administrator despite obsolete enable flags", async () => {
+    const response = await POST(request({ agreed: true, termsVersion: PURCHASE_TERMS_VERSION }));
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ error: "payments_disabled", checkoutEnabled: false });
+    expect(response.headers.get("cache-control")).toContain("no-store");
+    expect(m.write).not.toHaveBeenCalled();
+    expect(m.fetch).not.toHaveBeenCalled();
   });
-  it("cannot create an order while disabled or restricted to admins", async () => {
-    vi.stubEnv("PAYMENTS_ENABLED", "false");
-    expect((await POST(request(payload))).status).toBe(403);
-    vi.stubEnv("PAYMENTS_ENABLED", "true"); vi.stubEnv("PAYMENTS_ADMIN_ONLY", "true");
-    expect((await POST(request(payload))).status).toBe(403);
-    expect(m.create).not.toHaveBeenCalled();
-    expect(m.checkout).not.toHaveBeenCalled();
+  it("keeps authentication and same-origin checks", async () => {
+    expect((await POST(request({}, "https://other.test"))).status).toBe(403);
+    m.auth.mockResolvedValue(null);
+    expect((await POST(request({}))).status).toBe(401);
   });
-  it("uses only the stored server amount and a local status URL", async () => {
-    expect((await POST(request(payload))).status).toBe(201);
-    expect(m.create).toHaveBeenCalledWith(expect.objectContaining({ userId: "fixture-user", priceFen: 39900, months: 3 }));
-    expect(m.checkout).toHaveBeenCalledWith(expect.objectContaining({ amountFen: 39900, returnUrl: "https://example.test/en/purchase/orders/fixture-order" }));
+  it("permits only the owner to read a historical order and disables recovery", async () => {
+    const context = { params: Promise.resolve({ id: "record" }) };
+    m.find.mockResolvedValue({ id: "record", status: "paid", amountFen: 39900, membershipEndsAt: null });
+    const response = await GET(request({}), context);
+    expect(response.status).toBe(200);
+    expect(m.find).toHaveBeenCalledWith({ where: { id: "record", userId: "fixture-user" } });
+    expect(await response.json()).not.toHaveProperty("canRecover");
+    expect((await recover(request({}), context)).status).toBe(503);
+    m.find.mockResolvedValue(null);
+    expect((await GET(request({}), context)).status).toBe(404);
+    expect(m.write).not.toHaveBeenCalled();
+    expect(m.fetch).not.toHaveBeenCalled();
   });
 });

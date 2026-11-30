@@ -1,5 +1,5 @@
 // MAT 练习题扩展库 —— 由生成器 + sympy 计算答案，答案天生正确，另经多轮独立复核。
-// 仅以官方结构/考纲校准，未照搬任何真题。id 前缀 mat-ex-*。
+// 仅以官方结构/考纲校准，未照搬任何官方公开历年卷。id 前缀 mat-ex-*。
 import type { MCQQuestion } from "./types";
 
 export const MAT_EXPANSION: MCQQuestion[] = [

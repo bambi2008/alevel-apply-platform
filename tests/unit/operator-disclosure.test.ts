@@ -2,20 +2,21 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import PrivacyPage from "../../app/[locale]/privacy/page";
 import TermsPage from "../../app/[locale]/terms/page";
-import { PUBLIC_CONTACT_EMAIL, PUBLIC_OPERATOR_NAME } from "../../lib/site-config";
+import { PUBLIC_CONTACT_EMAIL, PUBLIC_OPERATOR_NAME, PUBLIC_OPERATOR_NAME_EN } from "../../lib/site-config";
 import { LEGAL_VERSION } from "../../lib/auth/security";
 
-describe("owner-confirmed operator disclosure", () => {
+describe("owner-confirmed company and data responsibility", () => {
   for (const locale of ["zh-CN", "en"]) {
-    it(`${locale}: renders the individual operator and verified storage boundary`, async () => {
+    it(`${locale}: renders the seller, payee, data responsibility and verified storage boundary`, async () => {
       const params = Promise.resolve({ locale });
       const privacy = renderToStaticMarkup(await PrivacyPage({ params }));
       const terms = renderToStaticMarkup(await TermsPage({ params }));
       for (const html of [privacy, terms]) {
-        expect(html).toContain(PUBLIC_OPERATOR_NAME);
+        expect(html).toContain(locale === "en" ? PUBLIC_OPERATOR_NAME_EN : PUBLIC_OPERATOR_NAME);
         expect(html).toContain(PUBLIC_CONTACT_EMAIL);
         expect(html).toContain(LEGAL_VERSION);
         expect(html).not.toMatch(/project team operates|项目团队运营/);
+        expect(html).not.toMatch(/Mao Qin|individual operator|个人运营者|茅勤/);
       }
       expect(privacy).toContain(locale === "en" ? "Hong Kong Zone 2" : "中国香港二区");
       expect(privacy).toContain(locale === "en" ? "United States" : "美国");
@@ -28,8 +29,9 @@ describe("owner-confirmed operator disclosure", () => {
       expect(privacy).toContain(locale === "en" ? "not the original email" : "不保存邮箱原文");
     });
   }
-  it("uses the owner's exact confirmed name without inventing a company", () => {
-    expect(PUBLIC_OPERATOR_NAME).toBe("茅勤");
-    expect(LEGAL_VERSION).toBe("2026-11-05");
+  it("uses the exact company names the owner confirmed on November 30", () => {
+    expect(PUBLIC_OPERATOR_NAME).toBe("香港迷你森科技國際有限公司");
+    expect(PUBLIC_OPERATOR_NAME_EN).toBe("HK MiniJungle Technology International Limited");
+    expect(LEGAL_VERSION).toBe("2026-11-28");
   });
 });

@@ -411,7 +411,7 @@ export const APPLY_GUIDE_MODULES: GuideModule[] = [
         fieldZh: "截止时间",
         example: "多在入学前一年的秋冬至次年春季；部分为滚动录取",
         note: "港校普遍设有 Early round（早申，常在 11 月前后）与 Main round，早申通常更有优势。具体日期每年不同，务必查当年官网。",
-        warning: "部分热门专业名额有限、滚动录取，越早申请越好，别拖到最后。",
+        warning: "部分专业采用滚动录取，请核对院校公布的申请时间。",
       },
       {
         field: "Number of choices",

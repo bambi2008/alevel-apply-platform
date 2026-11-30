@@ -14,7 +14,8 @@ describe("enforced limited-training contract", () => {
     expect(examTrainingActionLabel(testId)).toMatch(/计时训练/);
     const html=renderToStaticMarkup(createElement(ExamScopeNote,{testId}));
     expect(html).toContain('role="note"');
-    expect(html.indexOf("非全真考试")).toBeLessThan(html.indexOf("<details"));
+    expect(html.indexOf("不是正式考试")).toBeGreaterThan(-1);
+    expect(html.indexOf("不是正式考试")).toBeLessThan(html.indexOf("<details"));
     expect(html).toContain("不代表完整考纲覆盖或官方难度");
     for(const p of getMockPapersForTest(testId)) {
       const shown=paperPresentation(p);

@@ -31,7 +31,7 @@ describe("October 25 consolidated policy intake", () => {
     expect(STUDY_PLANS[1].name).toBe("考季卡");
   });
   it("does not activate payment, trial or unapproved quotas", () => {
-    expect(PLAN_RELEASE).toEqual({ purchasesEnabled: false, trialEnabled: false, quotaLimitsEnabled: false });
+    expect(PLAN_RELEASE).toEqual({ purchasesEnabled: false, trialEnabled: true, quotaLimitsEnabled: false });
     expect(PLAN_QUOTAS.trial).toEqual({ dailyAiFeedback: 20, dailyPhotoFeedback: 10, dailyStatementFeedback: 3 });
     expect(PLAN_QUOTAS.season_pass).toEqual(PLAN_QUOTAS.trial);
     const source = readFileSync("app/[locale]/pricing/page.tsx", "utf8");

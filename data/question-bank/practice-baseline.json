@@ -9,12 +9,12 @@
       "releasedFingerprint": "ee36bdb2:2aab418:115427",
       "papers": {
         "mat-written-2": "d1d98e29:9c6a5355:5485",
-        "mat-mock-2": "2fa7e1f0:2de1e8aa:10775",
-        "mat-mock-3": "35fc02b8:6319ef2e:11161",
-        "mat-mock-4": "28e82682:80e96fd4:11017",
+        "mat-mock-2": "2c7506f9:9b53a725:10780",
+        "mat-mock-3": "89291cab:deebff01:11166",
+        "mat-mock-4": "2a601a7:35762c1b:11022",
         "mat-written-3-rev20261025": "497c8cd3:6a603599:5119",
         "mat-written-5-rev20261025": "8fdb228c:4ef72c58:5395",
-        "mat-mock-1-rev20261025": "83e3d24e:ec9a7216:12015"
+        "mat-mock-1-rev20261025": "deebc251:90f2779:12020"
       }
     },
     "step": {
@@ -23,10 +23,10 @@
       "releasedCount": 209,
       "releasedFingerprint": "7f497c56:5334e3c0:196349",
       "papers": {
-        "step3-written-2-boundary": "4e8a756a:53669b06:29034",
-        "step2-written-1-boundary-rev20261025": "50cf6750:15fc674a:34115",
-        "step2-written-2-boundary-rev20261025": "20c29f1:27e86967:30763",
-        "step3-written-1-boundary-rev20261025": "c4f658cd:4f370467:25689"
+        "step3-written-2-boundary": "190dc274:4f5abe7a:29035",
+        "step2-written-1-boundary-rev20261025": "5c058f60:7c7fc556:34116",
+        "step2-written-2-boundary-rev20261025": "210b4fa7:6934391b:30764",
+        "step3-written-1-boundary-rev20261025": "bc5ca3b1:ac0e667b:25690"
       }
     },
     "esat": {
@@ -49,17 +49,17 @@
       "releasedCount": 222,
       "releasedFingerprint": "cc4af11:28bce4db:104363",
       "papers": {
-        "tmua-calibration-1-boundary": "7c1820a2:4230dc28:29496",
-        "tmua-mock-1-boundary": "a3083927:c8863b0d:22589",
-        "tmua-mock-2-boundary": "a4bedac1:8764efe7:21912",
-        "tmua-mock-3-boundary": "70e578b2:246ccc2a:21345",
-        "tmua-mock-4-boundary": "bb190289:63aac831:20978",
-        "tmua-mock-5-boundary": "84a80c99:aaf699c7:20742",
-        "tmua-mock-6-boundary": "9ca4535e:ab612bcc:21713",
-        "tmua-mock-7-boundary": "438bd733:2f4f34af:20841",
-        "tmua-mock-8-boundary": "e4452f2a:247f5b12:21219",
-        "tmua-mock-9-boundary": "c463ac4a:254f195a:21474",
-        "tmua-mock-10-boundary": "f0089c74:1946d90:21554"
+        "tmua-calibration-1-boundary": "15712393:9365e3cd:29511",
+        "tmua-mock-1-boundary": "4cbc88d3:ea3fde7:22599",
+        "tmua-mock-2-boundary": "b5b05511:634b600d:21922",
+        "tmua-mock-3-boundary": "54ff0ab6:e4e61bc0:21355",
+        "tmua-mock-4-boundary": "1ff379d1:5345895b:20988",
+        "tmua-mock-5-boundary": "8926ef89:b4b3c2ad:20752",
+        "tmua-mock-6-boundary": "727e2022:3803fe26:21723",
+        "tmua-mock-7-boundary": "798756b:bfe98b85:20851",
+        "tmua-mock-8-boundary": "55cf48b2:d9a15b38:21229",
+        "tmua-mock-9-boundary": "1237781e:18add070:21484",
+        "tmua-mock-10-boundary": "c4591b0c:d9f1b0ba:21564"
       }
     },
     "pat": {
@@ -71,11 +71,11 @@
         "pat-written-extension-1": "4e222c97:7b932c5:6296",
         "pat-written-extension-2": "69d2d141:5861fa0b:6204",
         "pat-written-extension-3": "bdb08a62:a4decda2:6139",
-        "pat-mock-1": "d49b1c3b:5ea66e55:12566",
-        "pat-mock-2": "edb8cb02:777f2c90:12642",
-        "pat-mock-3": "dd0ca158:e19310ae:12296",
-        "pat-mock-4": "41b6772c:b715d51e:12172",
-        "pat-mock-5": "e856dfda:73883244:12090"
+        "pat-mock-1": "6ddc6aac:a4e8663a:12571",
+        "pat-mock-2": "b6fa0867:44e7da9f:12647",
+        "pat-mock-3": "369de177:a1264c41:12301",
+        "pat-mock-4": "dd31bd81:7d794c91:12177",
+        "pat-mock-5": "2604a319:b634b2b:12095"
       }
     },
     "lnat": {
@@ -117,19 +117,19 @@
       "releasedCount": 250,
       "releasedFingerprint": "7573c79f:d1e01965:229267",
       "papers": {
-        "bpho-written-1": "7a60d6a6:2d1eb71e:11987",
-        "bpho-written-2": "e430d7a3:9e5a456f:12284"
+        "bpho-written-1": "426be3ad:a9c486a3:11990",
+        "bpho-written-2": "53b0cb1e:fcc4cbb2:12287"
       }
     },
     "bmo": {
       "rawCount": 329,
-      "rawFingerprint": "bf98fdf8:98f1b9d6:267339",
+      "rawFingerprint": "1be55c69:1aa251d9:267354",
       "releasedCount": 329,
-      "releasedFingerprint": "ce914d49:58865987:266774",
+      "releasedFingerprint": "99b720ce:113dca68:266789",
       "papers": {
-        "bmo1-written-1": "57372335:7ae0532d:12010",
-        "bmo1-written-2": "339eb7f6:67e3c69e:11087",
-        "bmo1-written-3": "a24d2edd:2dd9eaf3:12276"
+        "bmo1-written-1": "ef92c465:2cd75cf1:12011",
+        "bmo1-written-2": "e66a93c2:e42055c2:11088",
+        "bmo1-written-3": "1922bc7:9d12430f:12277"
       }
     },
     "ucat": {
@@ -138,11 +138,11 @@
       "releasedCount": 32,
       "releasedFingerprint": "d4d694b2:5b96c76c:15903",
       "papers": {
-        "ucat-mock-1": "4d211558:4d7d826e:110818",
-        "ucat-mock-2": "adf99d13:deb5b641:113571",
-        "ucat-mock-3": "de2a155f:3490230f:113466",
-        "ucat-mock-4": "de917820:f3758120:113060",
-        "ucat-mock-5": "58cdca2d:724e0787:113749"
+        "ucat-mock-1": "fcaaca1b:a6558607:110844",
+        "ucat-mock-2": "ab07805a:e5a5c348:113597",
+        "ucat-mock-3": "99ad3bae:7aed1e46:113492",
+        "ucat-mock-4": "5092225d:f31cf4e9:113086",
+        "ucat-mock-5": "ae0b9154:4d0670e:113775"
       }
     },
     "ielts": {
@@ -173,22 +173,22 @@
       "releasedCount": 184,
       "releasedFingerprint": "ff925aee:a39d30d8:173942",
       "papers": {
-        "caie9709-p3-written-1-r3": "e77fa1d3:fb19cef5:10084",
-        "caie9709-p3-written-2-r3": "273c831c:500af59e:8815",
-        "caie9709-p3-written-3-r3": "5bee7f3b:71cb7811:8932",
-        "caie9709-p3-written-4-r3": "14b58bd3:87d5b993:8334",
-        "caie9709-p3-written-5-r3": "f42770b6:caa94438:8021",
-        "caie9709-p3-written-6-r3": "e432b270:28381e34:7666",
-        "caie9709-p3-written-7-r3": "f97c1536:b5df4da8:7585",
-        "caie9709-p3-written-8-r3": "977724d3:b46c84dd:7760",
-        "caie9709-p3-written-9-r3": "78782826:5a4d660a:13895",
-        "caie9709-p3-written-10-r3": "7f624614:9a5f2d6a:13170",
-        "caie9709-p3-written-11-r3": "1f80d2c2:755425b8:13881",
-        "caie9709-p3-written-12-r3": "b6fa1c7c:cef5b090:13379",
-        "caie9709-p3-written-13-r3": "b37e7b99:31297db3:13779",
-        "caie9709-p3-written-14-r3": "8acfdcc7:29a95ebd:13134",
-        "caie9709-p3-written-15-r3": "d3908d5e:ab85e884:13177",
-        "caie9709-p3-written-16-r3": "8128880f:32a60fb9:13380"
+        "caie9709-p3-written-1-r3": "e7ec6c80:dbf810f4:10087",
+        "caie9709-p3-written-2-r3": "626c53ef:90a6d1df:8818",
+        "caie9709-p3-written-3-r3": "ea36ca7c:f892df10:8935",
+        "caie9709-p3-written-4-r3": "6b5130da:2de107f2:8337",
+        "caie9709-p3-written-5-r3": "1043cbef:56920799:8024",
+        "caie9709-p3-written-6-r3": "9ea09fa9:e0edba95:7669",
+        "caie9709-p3-written-7-r3": "8b5b16c3:15c1789:7588",
+        "caie9709-p3-written-8-r3": "fb5f371a:7446b3c:7763",
+        "caie9709-p3-written-9-r3": "54b80b03:38a0d2ab:13898",
+        "caie9709-p3-written-10-r3": "3150dd05:9eb2ab8b:13173",
+        "caie9709-p3-written-11-r3": "35fd779f:5655cd99:13884",
+        "caie9709-p3-written-12-r3": "17accf13:4ed36011:13382",
+        "caie9709-p3-written-13-r3": "94d4af6c:70c9f592:13782",
+        "caie9709-p3-written-14-r3": "eea74b46:9ab3b25c:13137",
+        "caie9709-p3-written-15-r3": "d425c4ff:ccf422e5:13180",
+        "caie9709-p3-written-16-r3": "8560b672:6a23ff58:13383"
       }
     }
   }

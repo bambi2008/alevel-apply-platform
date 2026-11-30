@@ -1,4 +1,4 @@
-// TMUA 高难度加练题（全部原创，参照 TMUA 推理/逻辑题型与难度，不含真题）。五选一 A–E。
+// TMUA 高难度加练题（全部原创，参照 TMUA 推理/逻辑题型与难度，不含官方公开历年卷）。五选一 A–E。
 import type { MCQQuestion } from "@/lib/tests/questions/types";
 
 export const TMUA_HARD: MCQQuestion[] = [

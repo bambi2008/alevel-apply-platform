@@ -7,6 +7,16 @@ export function isMembershipActive(membership: MembershipWindow | null, now = ne
   return !!membership && membership.startsAt.getTime() <= now.getTime() && now.getTime() < membership.endsAt.getTime();
 }
 
+export type MembershipFailureCode = "membership_required" | "trial_expired" | "season_pass_expired";
+
+export function membershipFailureCode(membership: (MembershipWindow & { plan: string }) | null, now = new Date()): MembershipFailureCode {
+  if (membership && membership.endsAt <= now) {
+    if (membership.plan === "trial") return "trial_expired";
+    if (membership.plan === "season_pass") return "season_pass_expired";
+  }
+  return "membership_required";
+}
+
 /** Preserve Beijing wall-clock time; clamp Jan 31 + 3 months to Apr 30. */
 export function addBeijingCalendarMonths(value: Date, months: number): Date {
   if (!Number.isFinite(value.getTime()) || !Number.isSafeInteger(months) || months < 1 || months > 36) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { clientIp, consumePersistentRateLimit, rateLimitKey } from "./rate-limit";
 import { membershipAccess } from "@/lib/membership/access";
+import { membershipFailureCode } from "@/lib/membership/policy";
 import { privateNoStore, sameOriginWrite } from "./json-request";
 
 const MAX_AI_REQUEST_BYTES = 128 * 1024;
@@ -34,7 +35,7 @@ export async function requireAiAccess(
   if (originError) return { ok: false, response: originError };
 
   const access = await membershipAccess(userId);
-  if (!access.active) return { ok: false, response: NextResponse.json({ error: access.membership?.plan === "trial" ? "trial_expired" : "membership_required" }, { status: 402, headers: { "Cache-Control": "private, no-store" } }) };
+  if (!access.active) return { ok: false, response: NextResponse.json({ error: membershipFailureCode(access.membership) }, { status: 402, headers: privateNoStore }) };
 
   if (process.env.AI_REQUIRES_CROSS_BORDER_CONSENT !== "false") {
     const { db } = await import("@/lib/db");

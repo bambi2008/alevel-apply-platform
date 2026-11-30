@@ -1,6 +1,6 @@
 // TMUA 模拟卷一 —— 全新原创题，专供「完整模拟卷」计时考试使用。
 // 对标真实 TMUA 结构：两卷各 20 题、各 75 分钟、五选一（A–E）、无负分、无计算器。
-// Paper 1 = 数学应用；Paper 2 = 数学推理与逻辑。仅以官方考纲/结构校准，未照搬任何真题。
+// Paper 1 = 数学应用；Paper 2 = 数学推理与逻辑。仅以官方考纲/结构校准，未照搬任何官方公开历年卷。
 // id 前缀 tmua-mk1-* 不与练习题冲突。
 import type { MCQQuestion } from "@/lib/tests/questions/types";
 

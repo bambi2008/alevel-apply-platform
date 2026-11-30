@@ -1,4 +1,4 @@
-// BPhO 知识卡 —— 力学 / 振动与波 / 电磁 / 热学 / 现代与估算。原创，按 Round 1 真题主题分布校准。
+// BPhO 知识卡 —— 力学 / 振动与波 / 电磁 / 热学 / 现代与估算。原创，按 Round 1 官方公开历年卷主题分布校准。
 import type { TopicKnowledge } from "./esat";
 
 export const BPHO_KNOWLEDGE: TopicKnowledge[] = [
@@ -22,7 +22,7 @@ export const BPHO_KNOWLEDGE: TopicKnowledge[] = [
     overview: "振动与波在 Section 1 稳定出现：SHM 能量与周期、波动方程读参、驻波谐频、多普勒、干涉、折射与全反射。BPhO 的考法是给出略陌生的表达式或组合情境，考你是否真的理解每个公式里量的含义。",
     concepts: [
       { name: "SHM：比例关系反应快", body: "$T=2\\\\pi\\\\sqrt{m/k}$、$T=2\\\\pi\\\\sqrt{\\\\ell/g}$ —— 考的常是**比例**：弹簧串联 $k/2$ 并联 $2k$ → 周期比 2；摆长 +21% → 周期 +10%；上月球 $g/6$ → 周期 ×√6。能量：$E_p\\\\propto x^2$，故 $x=A/2$ 处动能占 $3/4$；$v_{\\\\max}=A\\\\omega$。", keyPoints: ["先看比例再算数", "x=A/2 → KE 占 3/4", "串联变软并联变硬"] },
-      { name: "读波动方程", body: "$y=A\\\\cos(\\\\omega t \\\\pm kx)$：对照读出 $\\\\omega$、$k$，则 $v=\\\\omega/k$、$\\\\lambda=2\\\\pi/k$、$f=\\\\omega/2\\\\pi$。相位差 $=\\\\dfrac{2\\\\pi}{\\\\lambda}\\\\Delta x$（间隔 λ/4 → π/2）。真题就考过直接从表达式读波速。", keyPoints: ["v=ω/k 一步到位", "相位差=2πΔx/λ", "±号定传播方向"] },
+      { name: "读波动方程", body: "$y=A\\\\cos(\\\\omega t \\\\pm kx)$：对照读出 $\\\\omega$、$k$，则 $v=\\\\omega/k$、$\\\\lambda=2\\\\pi/k$、$f=\\\\omega/2\\\\pi$。相位差 $=\\\\dfrac{2\\\\pi}{\\\\lambda}\\\\Delta x$（间隔 λ/4 → π/2）。官方公开历年卷就考过直接从表达式读波速。", keyPoints: ["v=ω/k 一步到位", "相位差=2πΔx/λ", "±号定传播方向"] },
       { name: "驻波·多普勒·干涉", body: "两端固定弦：$f_n=\\\\dfrac{nv}{2L}$。多普勒（声源靠近）：$f'=f\\\\dfrac{v}{v-v_s}$——分母是「被追赶的波」。拍频 $=|f_1-f_2|$。双缝条纹间距 $w=\\\\dfrac{\\\\lambda D}{d}$。全反射 $\\\\sin C=1/n$。", keyPoints: ["谐频=基频整数倍", "靠近→分母减→变高", "w=λD/d"] },
     ],
     workedExamples: [

@@ -1,7 +1,7 @@
 # Execution Plan
 
-Updated: 2026-11-06
-Branch: `codex/v4-season-pass`
+Updated: 2026-11-30
+Branch: `codex/v5-review`
 
 ## Final Goal
 
@@ -39,6 +39,8 @@ The experience must be direct and clear: after sign-in, students choose one of t
 - The authorised public production release is healthy, production data and rollback image are retained, and the separate Beta remains healthy.
 
 ## Completed Work And Evidence
+
+- 2026-11-30 V5-01: removed outdated examination claims from runtime source, dictionaries, learning plans and UCAT source titles. The before/after full inventory matches only the explicit wording substitutions: all 2,088 practice questions, 212 registered papers and 85 released papers retain IDs, order, mathematics, marks and difficulty. Only two BMO solution footnotes change terminology. Corresponding frozen-copy hashes and offline English keys were updated from the captured objects. All 3,214 primary and 548 supplemental translated fields retain coverage. Thirty-one targeted wording, release, calibration and bilingual tests pass.
 
 - 2026-11-05 V4 review pages: the Chinese purchase notice, English question-bank update history and both About pages return 200 and fit a 390px browser. Both About pages emit noindex. The login trial-expiry check uses the membership service's request time. All 170 changed source and test files in the final lint check passed with zero warnings.
 
@@ -110,6 +112,12 @@ The experience must be direct and clear: after sign-in, students choose one of t
 - Beta release `c20fa8f` was built and deployed successfully on 2026-08-30. The in-image production-environment preflight passed with only the known optional external-alerting warning; the Beta app and backup containers were recreated, the 13-day-old healthy Beta PostgreSQL container was retained, and public Beta health reports release `c20fa8f` with database/storage `ok`. Production remains healthy on `367b7e2`; its app, database, backup, and Caddy containers retained their existing uptimes.
 
 ## Current Milestone
+
+- 2026-11-30 V5 release acceptance: 765 regular tests pass (19 database cases are opt-in), plus 18 disposable-PostgreSQL cases pass with one older-client compatibility case not rerun. Optimized build generates 39 static pages; 155 client chunks contain none of the retired wording/provider identifiers and pass 24 private-answer canaries. The 67-entry client graph has zero private bank dependencies. Scoped lint and typecheck pass. Owner now explicitly authorizes GitHub submission and public production deployment; payments remain closed and no Stripe application is submitted. Tencent browser session is connected; production inspection, backup and cutover are next.
+
+- 2026-11-30 V5 company and checkout unit: the owner expressly confirmed that 香港迷你森科技國際有限公司 / HK MiniJungle Technology International Limited is the operator, seller, payee and party responsible for account, answer and photograph data. This later instruction supersedes the document's team-only wording. Shared bilingual disclosure is used by terms, privacy, pricing, purchase, purchase notices, the noindexed About draft and historical order display. Legal version is 2026-11-28. The configured offer remains 39900 fen / 3 calendar months / CNY. Checkout stays unconditionally disabled; agreement defaults unchecked, order POST validates consent but returns 503 without creating an order or calling a provider. The retired adapter, callback and QR dependency are removed. All 10 public-page/inventory checks and 7 production-environment checks pass; database/browser and optimized-build acceptance continue locally. No commit, push, live data change or deployment.
+
+- 2026-11-30: Read the owner's complete `__v5__Codex_2026-11-28.md`. New branch `codex/v5-review` starts at `d4b9bf8`. V5 supersedes conflicting V4 requirements, removes the cancelled payment provider and all live checkout capability, aligns public wording, prices, trial/expiry access and bilingual operator disclosure, and sets legal version 2026-11-28. Follow V5-01 through V5-08 in order. No new questions or invented update entries, no production deployment or sales. Preserve historical data and the pre-existing tsconfig formatting difference. Copy changes in frozen learning content require explicit old/new inventory and structural comparisons before updating any release hashes.
 
 - 2026-11-06: V4 is deployed to Beta at `d3674f8`. Tencent preflight passed, the encrypted pre-switch backup completed at `/backups/20261106T042357Z`, and only Beta app/backup containers were recreated. The same Beta PostgreSQL and production app container IDs were verified across the cutover. The previous Beta image remains available for rollback. Public health reports database/storage `ok` for Beta `d3674f8` and production `a09c159`. Six public Beta pages passed 390px browser checks, anonymous practice redirects to login, and the question-bank API returns 401 to anonymous callers. The purchase button is disabled. This review deployment keeps payment, new trial enrollment, paid AI and reminder delivery off. No real payment, mail, or student record was submitted.
 

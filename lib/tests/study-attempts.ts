@@ -1,7 +1,7 @@
 import { Prisma, type PrismaClient, type StudyAttempt } from "@prisma/client";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { isMembershipActive } from "@/lib/membership/policy";
+import { isMembershipActive, membershipFailureCode, type MembershipFailureCode } from "@/lib/membership/policy";
 import { getReleasedPracticeQuestions } from "./practice-banks";
 import { getMockPaper } from "./mock-papers";
 import { getQuestionById } from "./lookup";
@@ -33,12 +33,12 @@ export const submitAttemptSchema = z.object({
 }).strict();
 
 export class StudyAccessError extends Error {
-  constructor(public readonly code: "membership_required" | "trial_expired" | "not_found" | "invalid_selection" | "submit_whole_paper" | "already_submitted", public readonly status: number) { super(code); }
+  constructor(public readonly code: MembershipFailureCode | "not_found" | "invalid_selection" | "submit_whole_paper" | "already_submitted", public readonly status: number) { super(code); }
 }
 
 async function assertActive(client: Pick<Prisma.TransactionClient, "membership">, userId: string, now: Date) {
   const membership = await client.membership.findUnique({ where: { userId } });
-  if (!isMembershipActive(membership, now)) throw new StudyAccessError(membership?.plan === "trial" ? "trial_expired" : "membership_required", 402);
+  if (!isMembershipActive(membership, now)) throw new StudyAccessError(membershipFailureCode(membership, now), 402);
 }
 
 function canonicalQuestions(attempt: Pick<StudyAttempt, "paperId" | "testId" | "questionIds">): Question[] {

@@ -11,7 +11,7 @@ import { CoreRouteFrame } from "@/components/core-route-frame";
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { clientMessages } from "@/i18n/client-messages";
-import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_HREF } from "@/lib/site-config";
+import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_HREF, PUBLIC_OPERATOR_NAME_EN } from "@/lib/site-config";
 import { isConfiguredAdmin } from "@/lib/admin/allowlist";
 import { MembershipExpiryBanner } from "@/components/membership-expiry-banner";
 import { MembershipRequired } from "@/components/membership-required";
@@ -43,6 +43,7 @@ async function Footer() {
           <span className="text-white/50">{t("disclaimer")}</span>
         </div>
         <p className="mt-3 text-sm leading-relaxed">{en ? "A practice and question-bank tool for high-school students preparing for A Levels and university applications." : "面向高中阶段（A Level）学生的练习与题库工具，支持考试准备与升学申请。"}</p>
+        <p className="mt-2 text-sm leading-relaxed">{en ? `QiaoShen is operated by ${PUBLIC_OPERATOR_NAME_EN}, which provides its paid services.` : `桥申由 ${PUBLIC_OPERATOR_NAME_EN} 运营并提供付费服务。`}</p>
         <nav aria-label={en ? "Legal and account" : "法律与账号"} className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
           <Link href="/privacy" className="hover:text-white">{en ? "Privacy policy" : "隐私政策"}</Link>
           <Link href="/terms" className="hover:text-white">{en ? "Terms of service" : "服务条款"}</Link>
@@ -79,8 +80,9 @@ export default async function LocaleLayout({
   const [messages, session] = await Promise.all([getMessages(), auth()]);
   const user = session?.user as { role?: string; email?: string } | undefined;
   const isLoggedIn = !!session?.user;
-  const expiredTrial = pathname === `/${locale}` && session?.user.id
-    ? (await membershipAccess(session.user.id)).expiredTrial : null;
+  const offer = seasonPassOffer();
+  const expiredMembership = pathname === `/${locale}` && session?.user.id
+    ? (await membershipAccess(session.user.id)).expiredMembership : null;
 
   return (
     <html lang={locale} className="h-full antialiased">
@@ -92,10 +94,10 @@ export default async function LocaleLayout({
             isLoggedIn={isLoggedIn}
           />
           {session?.user.id && <MembershipExpiryBanner userId={session.user.id} en={locale === "en"} />}
-          {expiredTrial && <MembershipRequired expiredTrial offer={seasonPassOffer()}
-            overlayKey={`qiaoshen:trial-expired:${session?.user.id}:${expiredTrial.endsAt.toISOString()}`} />}
+          {expiredMembership && <MembershipRequired expiredPlan={expiredMembership.plan} offer={offer}
+            overlayKey={`qiaoshen:membership-expired:${session?.user.id}:${expiredMembership.endsAt.toISOString()}`} />}
           <div className="min-h-screen bg-[var(--background)]">
-            <main className="flex-1"><CoreRouteFrame>{children}</CoreRouteFrame></main>
+            <main className="flex-1"><CoreRouteFrame offer={offer}>{children}</CoreRouteFrame></main>
             {await Footer()}
           </div>
         </NextIntlClientProvider>

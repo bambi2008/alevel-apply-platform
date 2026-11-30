@@ -1,7 +1,7 @@
 // ENGAA（Engineering Admissions Assessment）题库
 // Section 1: 数学 + 理科 选择题 (40 题)
 // Section 2: 高难度物理 + 数学 选择题 (20 题)
-// 注：2025 年起剑桥改用 ESAT，历年 ENGAA 真题仍有备考价值
+// 注：2025 年起剑桥改用 ESAT，历年 ENGAA 官方公开历年卷仍有备考价值
 
 import type { MCQQuestion } from "./types";
 

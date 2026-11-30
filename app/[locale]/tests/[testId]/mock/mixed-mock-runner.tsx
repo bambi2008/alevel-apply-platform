@@ -124,7 +124,7 @@ function getMockPresets(testId: string, duration: string): MockPreset[] {
     return [{
       id: "diagnostic",
       label: "UCAT 混合诊断",
-      description: "四模块专项题混合训练；完整 184 题机考请进入固定全真卷。",
+      description: "四模块专项题混合训练；完整 184 题机考请进入固定计时练习卷。",
       durationSec: 30 * 60,
       mcqCount: 24,
       longCount: 0,

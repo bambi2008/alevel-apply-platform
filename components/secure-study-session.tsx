@@ -26,7 +26,7 @@ async function requestJson<T>(url: string, body?: unknown): Promise<T> {
   });
   const data = await response.json();
   if (!response.ok && (data.code === "ai_quota_exhausted" || data.code === "ai_in_progress")) throw Error(data.code);
-  if (!response.ok) throw Error(response.status === 402 ? (data.error === "trial_expired" ? "trial_expired" : "membership_required") : response.status === 401 ? "unauthenticated" : data.consentRequired ? "ai_consent_required" : "request_failed");
+  if (!response.ok) throw Error(response.status === 402 ? (["trial_expired", "season_pass_expired"].includes(data.error) ? data.error : "membership_required") : response.status === 401 ? "unauthenticated" : data.consentRequired ? "ai_consent_required" : "request_failed");
   return data as T;
 }
 
@@ -209,7 +209,7 @@ export function SecureStudySession({ testId, title, catalog, topics, paperId, pa
     if (value.selected) telemetry.current?.answer(question.id, value.selected);
     setAnswers(current => ({ ...current, [question.id]: { ...current[question.id], questionId: question.id, ...value } }));
   };
-  if (error === "membership_required" || error === "trial_expired") return <MembershipRequired offer={offer} expiredTrial={error === "trial_expired"} />;
+  if (["membership_required", "trial_expired", "season_pass_expired"].includes(error)) return <MembershipRequired offer={offer} expiredPlan={error === "trial_expired" ? "trial" : error === "season_pass_expired" ? "season_pass" : undefined} />;
   const errorNode = error ? <p role="alert" className="my-4 text-sm text-red-700">{error === "unauthenticated" ? <Link href="/login" className="underline">{en ? "Sign in to continue" : "请先登录"}</Link> : error === "no_recommendations" ? (en ? "No matching review questions are due. Choose mixed practice or another topic." : "当前没有匹配的待复习题，请选择混合练习或其他考点。") : error === "no_previous_work" ? (en ? "No earlier draft was found on this account for this paper." : "这个账号没有本套卷的旧版草稿。") : en ? "Could not save or load this attempt. Your current work is kept; please try again." : "本次作答暂时无法保存或加载，当前内容已保留，请重试。"}</p> : null;
   if (!attempt) return <section className="mx-auto max-w-4xl px-5 py-10">
     <h1 className="text-3xl font-semibold">{title}</h1>
@@ -306,7 +306,7 @@ function SolutionReview({ row, en, attemptId, aiEnabled, offer }: { row: Reviewe
     catch (caught) { setError(caught instanceof Error ? caught.message : "request_failed"); }
     finally { refreshAiRemaining(); setBusy(false); }
   };
-  if (error === "membership_required" || error === "trial_expired") return <MembershipRequired offer={offer} expiredTrial={error === "trial_expired"} />;
+  if (["membership_required", "trial_expired", "season_pass_expired"].includes(error)) return <MembershipRequired offer={offer} expiredPlan={error === "trial_expired" ? "trial" : error === "season_pass_expired" ? "season_pass" : undefined} />;
   const answerLabel = q.type === "mcq" && q.responseMode === "matrix"
     ? q.matrixAnswer?.map((value, i) => `${i + 1}: ${value === "yes" ? (en ? "Yes" : "是") : en ? "No" : "否"}`).join(" · ")
     : q.type === "mcq" ? q.answer : "";

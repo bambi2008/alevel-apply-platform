@@ -89,7 +89,7 @@ function riskTask(testId: string, risk: ReadinessRisk, weakTopicId?: string): Sp
   if (risk.code === "mock-evidence" || risk.code === "stale") {
     return {
       id: risk.code,
-      title: risk.code === "stale" ? "完成一套状态复测卷" : "补足全真整卷证据",
+      title: risk.code === "stale" ? "完成一套状态复测卷" : "补足整卷计时作答记录",
       detail: risk.code === "stale" ? "用最新整卷重新确认当前状态，旧成绩不替代近期考场表现。" : "完整计时、一次提交，优先选择尚未做过的固定套卷。",
       href: `/tests/${testId}?tab=practice`,
       estimatedMinutes: 120,
@@ -111,7 +111,7 @@ function riskTask(testId: string, risk: ReadinessRisk, weakTopicId?: string): Sp
   if (risk.code === "completion" || risk.code === "pacing") {
     return {
       id: risk.code,
-      title: risk.code === "completion" ? "完成限时收尾训练" : "校准整卷时间分配",
+      title: risk.code === "completion" ? "完成计时收尾训练" : "校准整卷时间分配",
       detail: "按真实平均题时作答，预留最后检查时间并记录未完成题。",
       href: `/tests/${testId}/practice?adaptive=1&count=15&timed=1`,
       estimatedMinutes: 35,

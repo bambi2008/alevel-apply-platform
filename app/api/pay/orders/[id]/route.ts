@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { privateNoStore, sameOriginWrite } from "@/lib/security/json-request";
-import { getPaymentProvider } from "@/lib/payments/mianbaoduo";
-import { publicOrder, recoverOrder } from "@/lib/payments/orders";
+import { publicOrder } from "@/lib/payments/orders";
 
 type Context = { params: Promise<{ id: string }> };
 function respond(value: unknown, status = 200) {
@@ -28,10 +27,5 @@ export async function POST(request: NextRequest, context: Context) {
   const originError = sameOriginWrite(request);
   if (originError) return originError;
   const result = await ownOrder(context);
-  if (result.error) return result.error;
-  const provider = getPaymentProvider();
-  if (!provider || result.order.provider !== "mianbaoduo") return respond({ error: "payment_channel_unavailable" }, 503);
-  try { await recoverOrder(result.order, provider); }
-  catch { return respond({ error: "payment_query_unavailable" }, 503); }
-  return respond({ checked: true });
+  return result.error ?? respond({ error: "payments_disabled" }, 503);
 }

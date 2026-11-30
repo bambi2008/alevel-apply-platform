@@ -4,7 +4,7 @@ import { normalizeEmail } from "@/lib/auth/security";
 import { trialWindow } from "./policy";
 
 export function trialProgrammeEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  return env.TRIAL_PROGRAM_ENABLED === "true" && !env.TRIAL_PROGRAM_ENDED_AT;
+  return env.TRIAL_PROGRAM_ENABLED !== "false" && !env.TRIAL_PROGRAM_ENDED_AT;
 }
 
 /** A dedicated stable key: rotating AUTH_SECRET must not reset trial eligibility. */

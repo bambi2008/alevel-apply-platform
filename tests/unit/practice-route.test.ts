@@ -44,9 +44,9 @@ describe("exam-selected practice payload", () => {
     expect(mocks.access).not.toHaveBeenCalled();
   });
   it("shows a gate without catalog or answer data to an expired trial", async () => {
-    mocks.access.mockResolvedValue({ active: false, membership: { plan: "trial" } });
+    mocks.access.mockResolvedValue({ active: false, expiredMembership: { plan: "trial" } });
     const page = await Page({ params: Promise.resolve({ testId: "esat", locale: "zh-CN" }) });
-    expect(page.props).toMatchObject({ expiredTrial: true });
+    expect(page.props).toMatchObject({ expiredPlan: "trial" });
     expect(page.props).not.toHaveProperty("catalog");
   });
   it("keeps the full bank and translation corpus outside the interactive view", () => {

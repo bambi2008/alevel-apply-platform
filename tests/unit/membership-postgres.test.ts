@@ -7,9 +7,7 @@ import { buildEmptyGradeResponse } from "../../lib/tests/grading";
 import { getReleasedPracticeQuestions } from "../../lib/tests/practice-banks";
 import { getMockPapersForTest } from "../../lib/tests/mock-papers";
 import { isReleasedPaper } from "../../lib/tests/syllabus-release";
-import { createOrder, reconcileNotification, recoverOrder } from "../../lib/payments/orders";
 import { addBeijingCalendarMonths } from "../../lib/membership/policy";
-import type { PaymentProvider, ProviderOrder } from "../../lib/payments/provider";
 import { feedbackAllowance, finishFeedback, releaseFeedback, reserveFeedback } from "../../lib/ai/feedback-quota";
 import { runMembershipReminders } from "../../lib/membership/reminders";
 import { extendMembership } from "../../lib/payments/admin";
@@ -37,61 +35,6 @@ describe.skipIf(!client)("membership PostgreSQL constraints and transaction boun
     await db.aiFeedbackSettings.deleteMany({});
     await db.user.deleteMany({});
     await db.trialClaim.deleteMany({});
-  });
-  it("ignores unknown orders, forged amounts, unsettled and refunded payments", async () => {
-    const user = await db.user.create({ data: { email } });
-    const { order } = await createOrder({ userId: user.id, requestId: "fake-proof", channel: "alipay", months: 3, priceFen: 39900, testPayment: false }, db);
-    const result: ProviderOrder = { chargeId: "charge-a", payway: "alipay", amountFen: 39900, refundAmount: 0, refundState: 0, state: 1, paidAt: null };
-    const queryOrder = vi.fn<PaymentProvider["queryOrder"]>();
-    const provider = { queryOrder } as unknown as PaymentProvider;
-    const event = { type: "charge_succeeded", outTradeNo: order.outTradeNo, amountFen: 39900, chargeId: "charge-a", payway: "alipay" } as const;
-    await expect(reconcileNotification({ ...event, outTradeNo: "qs" + "a".repeat(28) }, provider, db)).resolves.toBe(false);
-    await expect(reconcileNotification({ ...event, amountFen: 1 }, provider, db)).resolves.toBe(false);
-    expect(queryOrder).not.toHaveBeenCalled();
-    for (const query of [null, { ...result, amountFen: 1 }, { ...result, state: 0 }, { ...result, refundState: 1 }, { ...result, refundAmount: 1 }]) {
-      queryOrder.mockResolvedValueOnce(query);
-      await expect(reconcileNotification(event, provider, db)).resolves.toBe(false);
-    }
-    expect(await db.membership.count()).toBe(0);
-    expect((await db.paymentOrder.findUniqueOrThrow({ where: { id: order.id } })).status).toBe("pending");
-  });
-
-  it("serializes different paid orders and grants each only once despite concurrent and repeated callbacks", async () => {
-    const user = await db.user.create({ data: { email } });
-    const baseline = new Date(Date.now() + 86_400_000);
-    await db.membership.create({ data: { userId: user.id, plan: "trial", startsAt: new Date(+baseline - 7 * 86_400_000), endsAt: baseline } });
-    const inputs = { userId: user.id, channel: "alipay", months: 3, priceFen: 39900, testPayment: false } as const;
-    const a = await createOrder({ ...inputs, requestId: "receipt-a" }, db);
-    const duplicate = await createOrder({ ...inputs, requestId: "receipt-a" }, db);
-    expect(duplicate.created).toBe(false);
-    expect(duplicate.order.id).toBe(a.order.id);
-    const b = await createOrder({ ...inputs, requestId: "receipt-b" }, db);
-    const queryOrder = vi.fn(async (key: string): Promise<ProviderOrder> => ({
-      amountFen: 39900, state: 1, refundState: 0, refundAmount: 0, payway: "alipay",
-      chargeId: key === a.order.outTradeNo ? "one" : "two", paidAt: null,
-    }));
-    const provider = { queryOrder } as unknown as PaymentProvider;
-    const first = { type: "charge_succeeded", outTradeNo: a.order.outTradeNo, amountFen: 39900, chargeId: "one", payway: "alipay" } as const;
-    const second = { ...first, outTradeNo: b.order.outTradeNo, chargeId: "two" };
-    expect(await Promise.all([first, first, second, second].map(event => reconcileNotification(event, provider, db)))).toEqual([true, true, true, true]);
-    await expect(reconcileNotification(first, provider, db)).resolves.toBe(true);
-    expect(await db.paymentOrder.count({ where: { status: "paid" } })).toBe(2);
-    expect((await db.membership.findUniqueOrThrow({ where: { userId: user.id } })).endsAt).toEqual(addBeijingCalendarMonths(addBeijingCalendarMonths(baseline, 3), 3));
-    await db.user.delete({ where: { id: user.id } });
-    expect(await db.paymentOrder.count({ where: { status: "paid", userId: null } })).toBe(2);
-  });
-
-  it("claims one recovery query after ten minutes and makes none on repeated polling", async () => {
-    const user = await db.user.create({ data: { email } });
-    const { order } = await createOrder({ userId: user.id, requestId: "fallback", channel: "wechat", months: 3, priceFen: 39900, testPayment: false }, db);
-    const queryOrder = vi.fn(async () => null);
-    const provider = { queryOrder } as unknown as PaymentProvider;
-    await recoverOrder(order, provider, db, new Date(+order.createdAt + 599_999));
-    expect(queryOrder).not.toHaveBeenCalled();
-    const later = new Date(+order.createdAt + 600_000);
-    await Promise.all([recoverOrder(order, provider, db, later), recoverOrder(order, provider, db, later)]);
-    await recoverOrder(order, provider, db, later);
-    expect(queryOrder).toHaveBeenCalledTimes(1);
   });
 
   it("preserves the first feedback of each kind and removes it with the study record", async () => {
@@ -181,7 +124,7 @@ describe.skipIf(!client)("membership PostgreSQL constraints and transaction boun
   it("logs manual extensions only for a paid order on the same account and deduplicates retries", async () => {
     const user = await db.user.create({ data: { email } });
     const actor = await db.user.create({ data: { email: "finance@example.test", role: "ADMIN" } });
-    const { order } = await createOrder({ userId: user.id, requestId: "support-test", channel: "wechat", months: 3, priceFen: 39900, testPayment: false }, db);
+    const order = await db.paymentOrder.create({ data: { userId: user.id, requestKey: "support-fixture", outTradeNo: "qs" + "a".repeat(28), amountFen: 39900, months: 3, provider: "historical_fixture", payway: "alipay", agreedAt: now, termsVersion: "fixture" } });
     const input = { actorId: actor.id, userId: user.id, tradeNo: order.outTradeNo, reason: "Customer support correction", months: 2, requestId: "once" };
     await expect(extendMembership(input, db, now)).resolves.toBe(false);
     await db.paymentOrder.update({ where: { id: order.id }, data: { status: "paid" } });

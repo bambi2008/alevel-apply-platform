@@ -149,7 +149,7 @@ describe("CAIE 9709 P3 fixed written papers", () => {
       expect(topicCounts.size, paper.id).toBeGreaterThanOrEqual(8);
       expect(Math.max(...topicCounts.values()), paper.id).toBeLessThanOrEqual(3);
       expect(paper.title).not.toMatch(/刁钻|全真/);
-      expect(paper.description).toContain("不代表与官方真卷等难");
+      expect(paper.description).toContain("不代表与官方公开历年卷等难");
     }
   });
 

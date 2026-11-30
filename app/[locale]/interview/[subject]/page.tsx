@@ -27,7 +27,7 @@ export default async function SubjectPage({
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect(`/${locale}/login`);
   const access = await membershipAccess(userId);
-  if (!access.active) return <MembershipRequired offer={seasonPassOffer()} expiredTrial={access.membership?.plan === "trial"} />;
+  if (!access.active) return <MembershipRequired offer={seasonPassOffer()} expiredPlan={access.expiredMembership?.plan} />;
 
   const questions = localizeStaticContent(getQuestionsBySubject(subjectId), locale);
 

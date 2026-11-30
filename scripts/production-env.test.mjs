@@ -17,6 +17,7 @@ const valid = {
   EMAIL_FROM: "QiaoShen <account@example.com>",
   NEXT_PUBLIC_PHONE_AUTH_ENABLED: "false",
   OPERATIONS_ALERT_WEBHOOK_URL: "https://alerts.example.com/qiaoshen",
+  TRIAL_PROGRAM_ENABLED: "false",
 };
 
 describe("production environment validation", () => {
@@ -28,6 +29,11 @@ describe("production environment validation", () => {
   });
   it("accepts a complete single-host configuration", () => {
     expect(validateProductionEnv(valid).errors).toEqual([]);
+  });
+
+  it("refuses payment activation and requires a trial key for the default programme", () => {
+    expect(validateProductionEnv({ ...valid, PAYMENTS_ENABLED: "true" }).errors).toContain("Payments are unavailable in V5; PAYMENTS_ENABLED must remain false");
+    expect(validateProductionEnv({ ...valid, TRIAL_PROGRAM_ENABLED: undefined }).errors.join(" ")).toContain("TRIAL_DEDUP_SECRET");
   });
 
   it("rejects HTTP, weak secrets and unencrypted external databases", () => {

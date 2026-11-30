@@ -1,4 +1,4 @@
-// MAT 高难度加练题（全部原创，参照 MAT Part A 题型与难度，不含真题）
+// MAT 高难度加练题（全部原创，参照 MAT Part A 题型与难度，不含官方公开历年卷）
 import type { MCQQuestion } from "./types";
 
 export const MAT_HARD: MCQQuestion[] = [

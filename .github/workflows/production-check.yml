@@ -28,6 +28,7 @@ jobs:
       RESEND_API_KEY: re_ci_placeholder
       EMAIL_FROM: QiaoShen <account@ci.example.com>
       NEXT_PUBLIC_PHONE_AUTH_ENABLED: "false"
+      TRIAL_PROGRAM_ENABLED: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

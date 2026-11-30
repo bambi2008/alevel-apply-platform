@@ -50,7 +50,7 @@ export const CAIE9709_P3_WRITTEN_PAPERS: MockPaper[] = CAIE9709_P3_ACTIVE_PAPERS
   title: `CAIE 9709 P3 ${index >= 8 ? "错题强化综合卷" : "基础与综合练习卷"} ${index + 1} · R3`,
   titleEn: `CAIE 9709 P3 ${index >= 8 ? "Targeted Revision" : "Foundation Practice"} ${index + 1}`,
   description:
-    "非官方原创训练卷：110 分钟、75 分、11 道书面结构题。R3 强化卷按短题与连续小问组织，练习方法衔接和条件检查。难度标签不代表与官方真卷等难；AI 点评仅供参考。",
+    "非官方原创训练卷：110 分钟、75 分、11 道书面结构题。R3 强化卷按短题与连续小问组织，练习方法衔接和条件检查。难度标签不代表与官方公开历年卷等难；AI 点评仅供参考。",
   modules: [{
     id: "pure-mathematics-3",
     title: "Pure Mathematics 3 完整书面卷（11 题）",

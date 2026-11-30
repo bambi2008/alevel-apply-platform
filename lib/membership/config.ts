@@ -8,8 +8,10 @@ function positiveInteger(value: string | undefined, fallback: number, max: numbe
 
 /** Server reads only. Checkout must snapshot this offer into its own order. */
 export function seasonPassOffer(env: Record<string, string | undefined> = process.env) {
+  if (env.SEASON_PASS_CURRENCY && env.SEASON_PASS_CURRENCY !== "CNY") throw Error("Invalid SEASON_PASS_CURRENCY");
   return {
     priceFen: positiveInteger(env.SEASON_PASS_PRICE_FEN, DEFAULT_SEASON_PASS.priceFen, 10_000_000, "SEASON_PASS_PRICE_FEN"),
     months: positiveInteger(env.SEASON_PASS_MONTHS, DEFAULT_SEASON_PASS.months, 36, "SEASON_PASS_MONTHS"),
+    currency: "CNY" as const,
   };
 }

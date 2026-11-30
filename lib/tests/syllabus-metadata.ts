@@ -38,7 +38,7 @@ export function withSyllabusMetadata(test:AdmissionsTest):AdmissionsTest {
     studyPlan:[
       {week:"第1–2周",focus:"确认模块与基础",tasks:["核对课程指定模块","按官方 M1–M7 复习 Mathematics 1（无微积分）","完成官方对应模块样题"]},
       {week:"第3–4周",focus:"分模块训练",tasks:["只练目标课程要求的科目","Math 2 微积分限有理幂及和差","对照官方条目标记薄弱点"]},
-      {week:"第5–6周",focus:"限时与复盘",tasks:["每个模块单独练27题/40分钟","区分知识、单位与计算失误","旧ENGAA/NSAA题只使用官方标明仍适用的部分"]},
+      {week:"第5–6周",focus:"计时与复盘",tasks:["每个模块单独练27题/40分钟","区分知识、单位与计算失误","旧ENGAA/NSAA题只使用官方标明仍适用的部分"]},
       {week:"第7–8周",focus:"三模块连做",tasks:["按所需三模块独立计时","保留错题并回查对应考纲","训练题不代表官方难度或完整覆盖"]},
     ],
     tips:["每模块27题/40分钟，答错不倒扣。","Math 1 不含微积分；不可混入 Math 2 题目。","旧 ENGAA/NSAA 不等同 ESAT，只使用官方标明仍适用的题。","模块由目标课程指定，以考试机构与院校官网为准。"],
@@ -48,7 +48,7 @@ export function withSyllabusMetadata(test:AdmissionsTest):AdmissionsTest {
     studyPlan:[
       {week:"第1–3周",focus:"规定知识范围",tasks:["复习 M1–M7 与 MM1–MM8","基础数据与概率，不混入概率分布或方差","有理幂微积分专项"]},
       {week:"第4–6周",focus:"推理与证明",tasks:["直接证明、分类讨论、反证与反例","必要条件与充分条件","完成官方样卷"]},
-      {week:"第7–8周",focus:"限时与复盘",tasks:["两卷各75分钟","回查错题方法是否在规定范围","训练难度须以官方样题校准"]},
+      {week:"第7–8周",focus:"计时与复盘",tasks:["两卷各75分钟","回查错题方法是否在规定范围","训练难度须以官方样题校准"]},
     ],
   };
   if(["mat","pat","csat","bpho"].includes(test.id)) revised={...revised,

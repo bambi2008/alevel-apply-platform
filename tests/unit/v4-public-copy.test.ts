@@ -26,8 +26,9 @@ describe("v4 owner-supplied public prose", () => {
     expect(html).toContain("<strong>bold</strong>");
   });
   it("uses integer-fen server offers and rejects malformed price or duration settings", () => {
-    expect(seasonPassOffer({})).toEqual({ priceFen: 39900, months: 3 });
-    expect(seasonPassOffer({ SEASON_PASS_PRICE_FEN: "49900", SEASON_PASS_MONTHS: "4" })).toEqual({ priceFen: 49900, months: 4 });
+    expect(seasonPassOffer({})).toEqual({ priceFen: 39900, months: 3, currency: "CNY" });
+    expect(seasonPassOffer({ SEASON_PASS_PRICE_FEN: "49900", SEASON_PASS_MONTHS: "4" })).toEqual({ priceFen: 49900, months: 4, currency: "CNY" });
+    expect(() => seasonPassOffer({ SEASON_PASS_CURRENCY: "USD" })).toThrow("SEASON_PASS_CURRENCY");
     for (const value of ["", "0", "-1", "399.00", "NaN", "1e4"]) expect(() => seasonPassOffer({ SEASON_PASS_PRICE_FEN: value })).toThrow();
     expect(() => seasonPassOffer({ SEASON_PASS_MONTHS: "37" })).toThrow();
   });

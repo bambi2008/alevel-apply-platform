@@ -1,4 +1,4 @@
-// STEP 高难度加练题（全部原创，参照 STEP 大题题型与难度，不含真题）。每题分步 + 完整解答。
+// STEP 高难度加练题（全部原创，参照 STEP 大题题型与难度，不含官方公开历年卷）。每题分步 + 完整解答。
 import type { LongQuestion } from "./types";
 
 export const STEP_HARD: LongQuestion[] = [

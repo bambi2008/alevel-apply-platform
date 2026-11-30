@@ -257,7 +257,7 @@ export function buildQuestionBankAudit(): QuestionBankAuditReport {
       // official coverage. The limitation remains in the report; presentation
       // escape is critical, not silently accepted as a known warning.
       issues.push({code:"LIMITED_PREPARATION_SCOPE",severity:violations.length || !papers.length ? "critical":"info",testId:test.id,
-        message:violations.length ? violations.join("; ") : "仅提供范围受限训练：入口、标题、开考说明和格式均强制训练模式；不宣称完整考纲、官方难度或全真考试。"});
+        message:violations.length ? violations.join("; ") : "仅提供范围受限训练：入口、标题、开考说明和格式均强制训练模式；不宣称完整考纲、官方难度或正式考试。"});
     }
     for (const question of released) {
       issues.push(...auditQuestion(question, test.id, validTopics));

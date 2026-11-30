@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
     const contentSecurityPolicy = [
       "default-src 'self'",
       "base-uri 'self'",
-      "form-action 'self' https://openapi.alipay.com",
+      "form-action 'self'",
       "frame-ancestors 'none'",
       "object-src 'none'",
       "img-src 'self' blob: data:",

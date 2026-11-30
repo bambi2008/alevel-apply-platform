@@ -23,7 +23,7 @@ export default async function PracticePage({ params }: {
   if (!userId) redirect(`/${locale}/login`);
   const access = await membershipAccess(userId);
   const offer = seasonPassOffer();
-  if (!access.active) return <MembershipRequired offer={offer} expiredTrial={access.membership?.plan === "trial"} />;
+  if (!access.active) return <MembershipRequired offer={offer} expiredPlan={access.expiredMembership?.plan} />;
   const questions = getReleasedPracticeQuestions(testId);
   // Eligibility uses canonical originals, before presentation translation.
   const shown = localizeStaticContent(test, locale);

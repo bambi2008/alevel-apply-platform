@@ -79,7 +79,7 @@ const COPY: Record<DiagnosisCode, Pick<AnswerDiagnosis, "label" | "severity" | "
   unanswered: {
     label: "未完成",
     severity: "priority",
-    nextStep: "先补齐基础方法，再限时完成一道同类题。",
+    nextStep: "先补齐基础方法，再计时完成一道同类题。",
   },
   rushed: {
     label: "作答过快",

@@ -35,6 +35,14 @@ describe("shared AI membership and consent enforcement", () => {
     if (!access.ok) expect(await access.response.json()).toMatchObject({ consentRequired: true });
     expect(m.limit).not.toHaveBeenCalled();
   });
+  it("reports an expired season pass distinctly before consent or provider work", async () => {
+    m.membership.mockResolvedValue({ plan: "season_pass", startsAt: new Date("2026-10-01"), endsAt: new Date("2026-11-03T00:00:00Z") });
+    const access = await requireAiAccess(request(), "statement");
+    expect(!access.ok && access.response.status).toBe(402);
+    if (!access.ok) expect(await access.response.json()).toEqual({ error: "season_pass_expired" });
+    expect(m.consent).not.toHaveBeenCalled();
+    expect(m.limit).not.toHaveBeenCalled();
+  });
   it("grants only the authenticated owner after membership, consent and abuse checks", async () => {
     expect(await requireAiAccess(request(), "statement")).toEqual({ ok: true, userId: "owner" });
     expect(m.membership).toHaveBeenCalledWith(expect.objectContaining({ where: { userId: "owner" } }));

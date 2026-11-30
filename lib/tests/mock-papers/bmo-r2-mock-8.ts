@@ -1,6 +1,6 @@
 // BMO Round 2 模拟卷 8（主题阶梯）—— 对标真实 BMO2：3.5 小时 4 道主题长题。
 // 每主题化为链式选择题阶梯，支持自动判分（真实 R2 需完整手写证明）。
-// 100% 原创；仅以 2006–2026 BMO2 真题做主题/难度校准；全部数值答案程序计算核对。
+// 100% 原创；仅以 2006–2026 BMO2 官方公开历年卷做主题/难度校准；全部数值答案程序计算核对。
 import type { MCQQuestion } from "@/lib/tests/questions/types";
 
 export const BMO_R2M8_T1: MCQQuestion[] = [

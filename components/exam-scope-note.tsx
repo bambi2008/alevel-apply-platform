@@ -5,7 +5,7 @@ import { EXAM_SCOPE_NOTES_EN } from "@/lib/tests/scope-notes-en";
 export function ExamScopeNote({testId, locale="zh-CN"}:{testId:string; locale?:string}) {
   const en = locale === "en";
   return <div className="my-4 text-sm text-[var(--muted)]">
-    {isLimitedTrainingTest(testId) && <p role="note">{en ? "Limited preparation · Not a full examination · No claim of complete syllabus coverage or official difficulty" : "范围受限训练 · 非全真考试 · 不代表完整考纲覆盖或官方难度"}</p>}
+    {isLimitedTrainingTest(testId) && <p role="note">{en ? "Limited preparation · Not a full examination · No claim of complete syllabus coverage or official difficulty" : "范围受限练习 · 不是正式考试 · 不代表完整考纲覆盖或官方难度"}</p>}
     <details>
     <summary className="min-h-11 cursor-pointer py-2">{en ? "Training scope and sources" : "训练范围与来源"}</summary>
     <p className="mt-2 max-w-3xl">{en ? EXAM_SCOPE_NOTES_EN[testId] : EXAM_SCOPE_NOTES[testId]}</p>

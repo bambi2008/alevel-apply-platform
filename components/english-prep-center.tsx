@@ -12,7 +12,7 @@ import { loadProfile, saveIeltsScores } from "@/lib/profile/store";
 
 const SKILLS = [
   { id: "listening", label: "听力", topic: "ielts-listening", action: "先用官方音频做完整段落，再用文字稿标出漏听、改口和拼写错误。" },
-  { id: "reading", label: "阅读", topic: "ielts-reading", action: "按题型限时训练，强制为每个答案标出文本证据和同义替换。" },
+  { id: "reading", label: "阅读", topic: "ielts-reading", action: "按题型计时训练，强制为每个答案标出文本证据和同义替换。" },
   { id: "writing", label: "写作", topic: "ielts-writing", action: "交替完成 Task 1 与 Task 2，按四项量表定位反复失分点并重写。" },
   { id: "speaking", label: "口语", topic: "", action: "进行 11–14 分钟连续模拟，复盘流利度、展开、语法准确性和自然修正。" },
 ] as const;

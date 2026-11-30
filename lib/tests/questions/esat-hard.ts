@@ -1,4 +1,4 @@
-// ESAT 高难度·多步推理加练题（全部原创，参照 ESAT 题型与难度，不含任何真题）
+// ESAT 高难度·多步推理加练题（全部原创，参照 ESAT 题型与难度，不含任何官方公开历年卷）
 // 难度统一 difficulty 3，每题 2 分，含完整分步解答。
 import type { MCQQuestion } from "./types";
 

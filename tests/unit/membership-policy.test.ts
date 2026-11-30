@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@prisma/client";
 import { addBeijingCalendarMonths, isMembershipActive, seasonPassWindow, trialWindow } from "../../lib/membership/policy";
-import { grantRegistrationTrial, trialClaimPurgeDue, trialEmailDigest } from "../../lib/membership/trial";
+import { grantRegistrationTrial, trialClaimPurgeDue, trialEmailDigest, trialProgrammeEnabled } from "../../lib/membership/trial";
 
 afterEach(() => vi.unstubAllEnvs());
 const secret = "local-fixture-dedup-secret-not-for-deployment";
@@ -39,6 +39,11 @@ describe("membership time and expiry", () => {
 });
 
 describe("purpose-limited trial claims", () => {
+  it("enables registration trials by default but respects explicit suspension and termination", () => {
+    expect(trialProgrammeEnabled({})).toBe(true);
+    expect(trialProgrammeEnabled({ TRIAL_PROGRAM_ENABLED: "false" })).toBe(false);
+    expect(trialProgrammeEnabled({ TRIAL_PROGRAM_ENDED_AT: "2026-11-28T00:00:00Z" })).toBe(false);
+  });
   it("normalizes case and whitespace but does not conflate distinct email addresses", () => {
     const digest = trialEmailDigest("  Learner@Example.test ", secret);
     expect(digest).toMatch(/^[a-f0-9]{64}$/);

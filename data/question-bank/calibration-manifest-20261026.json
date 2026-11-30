@@ -6,12 +6,12 @@
       "releasedFingerprint": "ae12bfb9:828643d9:116387",
       "papers": {
         "mat-written-2": "d1d98e29:9c6a5355:5485",
-        "mat-mock-2-cal20261026": "f35f4522:93cc5cf2:11133",
-        "mat-mock-3-cal20261026": "e5d6f678:7344cb74:11519",
-        "mat-mock-4-cal20261026": "3d84ae82:6dfb460e:11375",
+        "mat-mock-2-cal20261026": "7de09007:297354fd:11138",
+        "mat-mock-3-cal20261026": "2b50f513:dbc8391b:11524",
+        "mat-mock-4-cal20261026": "eb3b38d7:b8d52dc1:11380",
         "mat-written-3-rev20261025": "497c8cd3:6a603599:5119",
         "mat-written-5-rev20261025": "8fdb228c:4ef72c58:5395",
-        "mat-mock-1-rev20261025-cal20261026": "847d5ff3:495c482d:12373"
+        "mat-mock-1-rev20261025-cal20261026": "20851e74:c9d7d482:12378"
       },
       "supersededPapers": [
         "mat-mock-2",
@@ -24,10 +24,10 @@
       "releasedCount": 209,
       "releasedFingerprint": "211cad98:5c07bfc:197351",
       "papers": {
-        "step3-written-2-boundary": "4e8a756a:53669b06:29034",
-        "step3-written-1-boundary-rev20261025": "c4f658cd:4f370467:25689",
-        "step2-written-1-boundary-rev20261025-rev20261026": "ff7288a:c04ab8bc:34318",
-        "step2-written-2-boundary-rev20261025-rev20261026": "43e9bc4a:547d1fa8:30578"
+        "step3-written-2-boundary": "190dc274:4f5abe7a:29035",
+        "step3-written-1-boundary-rev20261025": "bc5ca3b1:ac0e667b:25690",
+        "step2-written-1-boundary-rev20261025-rev20261026": "2b356ff4:9f048580:34319",
+        "step2-written-2-boundary-rev20261025-rev20261026": "e231a4a6:472406b4:30579"
       },
       "supersededPapers": []
     },
@@ -55,17 +55,17 @@
       "releasedCount": 222,
       "releasedFingerprint": "e7880abd:9faccfa5:105945",
       "papers": {
-        "tmua-mock-1-boundary": "a3083927:c8863b0d:22589",
-        "tmua-mock-2-boundary": "a4bedac1:8764efe7:21912",
-        "tmua-mock-3-boundary": "70e578b2:246ccc2a:21345",
-        "tmua-mock-4-boundary": "bb190289:63aac831:20978",
-        "tmua-mock-5-boundary": "84a80c99:aaf699c7:20742",
-        "tmua-mock-6-boundary": "9ca4535e:ab612bcc:21713",
-        "tmua-mock-7-boundary": "438bd733:2f4f34af:20841",
-        "tmua-mock-8-boundary": "e4452f2a:247f5b12:21219",
-        "tmua-mock-9-boundary": "c463ac4a:254f195a:21474",
-        "tmua-mock-10-boundary": "f0089c74:1946d90:21554",
-        "tmua-calibration-1-boundary-rev20261026": "34bbf094:558e2b34:29979"
+        "tmua-mock-1-boundary": "4cbc88d3:ea3fde7:22599",
+        "tmua-mock-2-boundary": "b5b05511:634b600d:21922",
+        "tmua-mock-3-boundary": "54ff0ab6:e4e61bc0:21355",
+        "tmua-mock-4-boundary": "1ff379d1:5345895b:20988",
+        "tmua-mock-5-boundary": "8926ef89:b4b3c2ad:20752",
+        "tmua-mock-6-boundary": "727e2022:3803fe26:21723",
+        "tmua-mock-7-boundary": "798756b:bfe98b85:20851",
+        "tmua-mock-8-boundary": "55cf48b2:d9a15b38:21229",
+        "tmua-mock-9-boundary": "1237781e:18add070:21484",
+        "tmua-mock-10-boundary": "c4591b0c:d9f1b0ba:21564",
+        "tmua-calibration-1-boundary-rev20261026": "63f89355:d21a4fd1:29994"
       },
       "supersededPapers": []
     },
@@ -76,11 +76,11 @@
         "pat-written-extension-1": "4e222c97:7b932c5:6296",
         "pat-written-extension-2": "69d2d141:5861fa0b:6204",
         "pat-written-extension-3": "bdb08a62:a4decda2:6139",
-        "pat-mock-1-cal20261026": "e64ff832:d3177952:12932",
-        "pat-mock-2-cal20261026": "bc2ba50a:826aa714:13008",
-        "pat-mock-3-cal20261026": "558b1368:22626d6a:12662",
-        "pat-mock-4-cal20261026": "32268792:464b56ba:12538",
-        "pat-mock-5-cal20261026": "139f8bd8:5cce7ea0:12456"
+        "pat-mock-1-cal20261026": "16f8c06d:1eb1e83d:12937",
+        "pat-mock-2-cal20261026": "e6be90d3:c732a1db:13013",
+        "pat-mock-3-cal20261026": "302d670b:2e320c85:12667",
+        "pat-mock-4-cal20261026": "eae4f6d3:4142aab5:12543",
+        "pat-mock-5-cal20261026": "f1828a7b:80ce4acf:12461"
       },
       "supersededPapers": [
         "pat-mock-1",
@@ -138,8 +138,8 @@
       "releasedCount": 250,
       "releasedFingerprint": "8060c520:65711124:231336",
       "papers": {
-        "bpho-written-1-cal20261026": "158448d6:b82b3c5e:12179",
-        "bpho-written-2-cal20261026": "95396e97:9a9c2def:12476"
+        "bpho-written-1-cal20261026": "420ad381:82d593e3:12182",
+        "bpho-written-2-cal20261026": "8f68f046:e0414ab2:12479"
       },
       "supersededPapers": [
         "bpho-written-1",
@@ -148,11 +148,11 @@
     },
     "bmo": {
       "releasedCount": 329,
-      "releasedFingerprint": "793179c:4f2b0ef4:268965",
+      "releasedFingerprint": "b81f9cb7:347cbe5b:268980",
       "papers": {
-        "bmo1-written-1-cal20261026": "59b368a3:be636f0d:12094",
-        "bmo1-written-2-cal20261026": "ab881e7d:f739065f:11171",
-        "bmo1-written-3-cal20261026": "ca18aef8:129478d2:12360"
+        "bmo1-written-1-cal20261026": "444e165f:1be2fcd1:12095",
+        "bmo1-written-2-cal20261026": "1f892f2d:59e67983:11172",
+        "bmo1-written-3-cal20261026": "553cde6e:c351ec6e:12361"
       },
       "supersededPapers": [
         "bmo1-written-1",
@@ -164,11 +164,11 @@
       "releasedCount": 32,
       "releasedFingerprint": "d4d694b2:5b96c76c:15903",
       "papers": {
-        "ucat-mock-1-cal20261026": "c3135bbb:e603412f:113038",
-        "ucat-mock-2-cal20261026": "9c3facb5:8634f5e1:115791",
-        "ucat-mock-3-cal20261026": "1fc29415:115eee6f:115686",
-        "ucat-mock-4-cal20261026": "be7b64fc:b9e0fa60:115280",
-        "ucat-mock-5-cal20261026": "9c126d93:cf8d0267:115969"
+        "ucat-mock-1-cal20261026": "13255d44:537fedc6:113064",
+        "ucat-mock-2-cal20261026": "36d91480:e6e9cb28:115817",
+        "ucat-mock-3-cal20261026": "b7141be4:2834ec66:115712",
+        "ucat-mock-4-cal20261026": "dfed1b0d:2cc7f629:115306",
+        "ucat-mock-5-cal20261026": "2934744a:9eb5dd2e:115995"
       },
       "supersededPapers": [
         "ucat-mock-1",
@@ -205,22 +205,22 @@
       "releasedCount": 184,
       "releasedFingerprint": "9561b3a2:89d79898:174062",
       "papers": {
-        "caie9709-p3-written-1-r3": "e77fa1d3:fb19cef5:10084",
-        "caie9709-p3-written-2-r3": "273c831c:500af59e:8815",
-        "caie9709-p3-written-3-r3": "5bee7f3b:71cb7811:8932",
-        "caie9709-p3-written-4-r3": "14b58bd3:87d5b993:8334",
-        "caie9709-p3-written-5-r3": "f42770b6:caa94438:8021",
-        "caie9709-p3-written-6-r3": "e432b270:28381e34:7666",
-        "caie9709-p3-written-7-r3": "f97c1536:b5df4da8:7585",
-        "caie9709-p3-written-8-r3": "977724d3:b46c84dd:7760",
-        "caie9709-p3-written-9-r3": "78782826:5a4d660a:13895",
-        "caie9709-p3-written-10-r3-cal20261026": "f9ab33cf:aafd11eb:13314",
-        "caie9709-p3-written-11-r3-cal20261026": "672556b7:95739dbb:14025",
-        "caie9709-p3-written-12-r3-cal20261026": "4bcf272:e4df6992:13523",
-        "caie9709-p3-written-13-r3-cal20261026": "efc20525:7011b511:13923",
-        "caie9709-p3-written-14-r3-cal20261026": "4f016a06:d61b851c:13278",
-        "caie9709-p3-written-15-r3-cal20261026": "63f617e2:ee7d6666:13321",
-        "caie9709-p3-written-16-r3-cal20261026": "4e4517d6:6800b998:13524"
+        "caie9709-p3-written-1-r3": "e7ec6c80:dbf810f4:10087",
+        "caie9709-p3-written-2-r3": "626c53ef:90a6d1df:8818",
+        "caie9709-p3-written-3-r3": "ea36ca7c:f892df10:8935",
+        "caie9709-p3-written-4-r3": "6b5130da:2de107f2:8337",
+        "caie9709-p3-written-5-r3": "1043cbef:56920799:8024",
+        "caie9709-p3-written-6-r3": "9ea09fa9:e0edba95:7669",
+        "caie9709-p3-written-7-r3": "8b5b16c3:15c1789:7588",
+        "caie9709-p3-written-8-r3": "fb5f371a:7446b3c:7763",
+        "caie9709-p3-written-9-r3": "54b80b03:38a0d2ab:13898",
+        "caie9709-p3-written-10-r3-cal20261026": "10cf5946:5c9a1a4a:13317",
+        "caie9709-p3-written-11-r3-cal20261026": "2007c166:72e72fda:14028",
+        "caie9709-p3-written-12-r3-cal20261026": "b10b5635:4149f4d3:13526",
+        "caie9709-p3-written-13-r3-cal20261026": "95f9e384:755c37f0:13926",
+        "caie9709-p3-written-14-r3-cal20261026": "1a0fee63:24072dbd:13281",
+        "caie9709-p3-written-15-r3-cal20261026": "e442f4a7:1e197247:13324",
+        "caie9709-p3-written-16-r3-cal20261026": "99dbe20f:6a43ca39:13527"
       },
       "supersededPapers": [
         "caie9709-p3-written-10-r3",

@@ -29,7 +29,7 @@ export default async function MockPaperPage({ params }: {
   if (!userId) redirect(`/${locale}/login`);
   const access = await membershipAccess(userId);
   const offer = seasonPassOffer();
-  if (!access.active) return <MembershipRequired offer={offer} expiredTrial={access.membership?.plan === "trial"} />;
+  if (!access.active) return <MembershipRequired offer={offer} expiredPlan={access.expiredMembership?.plan} />;
   const shown = englishPaperPresentation(paper, locale);
   return <>
     <SecureStudySession testId={testId} title={shown.title} paperId={paper.id} userId={userId} offer={offer} aiEnabled={process.env.AI_ENABLED === "true" && !!process.env.DEEPSEEK_API_KEY}

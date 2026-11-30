@@ -1,6 +1,6 @@
 // TMUA 模拟卷二 —— 全新原创题，与模拟卷一、练习题均不重复。
 // 对标真实 TMUA：两卷各 20 题、各 75 分钟、五选一（A–E）、无负分、无计算器。
-// Paper 1 = 数学应用；Paper 2 = 数学推理与逻辑。仅以真题题型/结构做校准，未复制真题。
+// Paper 1 = 数学应用；Paper 2 = 数学推理与逻辑。仅以官方公开历年卷题型/结构做校准，未复制官方公开历年卷。
 import type { MCQQuestion } from "@/lib/tests/questions/types";
 
 export const TMUA_MK2_P1: MCQQuestion[] = [

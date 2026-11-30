@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+vi.mock("@/i18n/navigation", () => ({ Link: ({ href, children }: { href: string; children: import("react").ReactNode }) => createElement("a", { href }, children) }));
 const locale = vi.hoisted(() => ({ value: "en" }));
 vi.mock("next-intl", () => ({ useLocale: () => locale.value }));
 import { IeltsSpeakingSimulator } from "@/components/interview/ielts-speaking-simulator";

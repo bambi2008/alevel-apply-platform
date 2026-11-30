@@ -48,7 +48,7 @@ export function SubjectInterview({
           className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${tab === "mock" ? "bg-white shadow-[var(--shadow-sm)] text-[var(--ink)]" : "text-[var(--ink-soft)]"}`}
         >
           {subjectId === "ielts-speaking"
-            ? ui("全真模拟")
+            ? ui("计时模拟")
             : subjectId.startsWith("cambridge-") || subjectId.startsWith("hk-")
               ? ui("固定 assessment")
               : ui("AI 模拟面试")}

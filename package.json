@@ -60,7 +60,6 @@
     "next-intl": "^4.13.0",
     "openai": "^6.45.0",
     "postcss": "8.5.23",
-    "qrcode": "1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.54.2",

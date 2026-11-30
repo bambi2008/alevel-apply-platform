@@ -16,9 +16,9 @@ export const EXAM_SCOPE_NOTES:Record<string,string> = {
   step:"STEP 2/3 分开核验。复数与 2×2 矩阵可属 STEP 2；De Moivre、一般复根、平面与向量积等属 STEP 3。",
   mat:"已停用，仅保留最后历史考纲范围训练，不是现行入学考试。",
   pat:"已停用，仅为历史基础训练；不当作当前 ESAT 的题库或完整模考。",
-  csat:"部分学院附加评估；当前公开来源不足以确认本站卷面结构。仅供准备训练，不宣称现行全真卷。",
+  csat:"部分学院附加评估；当前公开来源不足以确认本站卷面结构。仅供准备训练，不宣称现行完整试卷。",
   bpho:"Round 1/2 不能混用。本站只提供范围受限的训练；未核实的大学级方法不进入新题组，不宣称官方完整卷。",
-  bmo:"BMO1 是完整书面证明；短选择题仅供基础练习，不是 BMO1/BMO2 完整模考。",
+  bmo:"BMO1 是完整书面证明；短选择题仅供概念练习，不是 BMO1/BMO2 完整模考。",
   tara:"日常推理、基础算术、问题解决与写作；不要求先验专业学科知识。",
   ucat:"四模块能力训练；不含 Abstract Reasoning，不要求医学知识或高阶数学。本站为范围受限的原创计时训练，不是官方试题或完整考试，平台分数不代表官方成绩。",
   lnat:"基于给定文章阅读和论证写作，不要求法律专业知识。",
@@ -53,12 +53,12 @@ export function paperTrainingTitle(paper:MockPaper):string {
     return `${paper.testId.toUpperCase()} · 范围训练 · ${identity}`;
   }
   if(["mat","pat"].includes(paper.testId)) return `${paper.testId.toUpperCase()} · 历史训练 · ${paper.id}`;
-  if(paper.testId==="tmua") return paper.title.replace("（真题结构基准）", "（按公开考试结构编写）");
+  if(paper.testId==="tmua") return paper.title.replace("（官方公开历年卷结构基准）", "（按公开考试结构编写）");
   return paper.title;
 }
 export function limitedTrainingInstructions(paper:MockPaper):string[] {
   return [
-    "范围受限的原创计时训练，不是官方真题、全真考试或完整考纲覆盖。",
+    "范围受限的原创计时训练，题目为原创，不是考试局发布的原卷，也不代表正式考试或完整考纲覆盖。",
     "题目可能与其他训练组合及专项练习复用；训练分数不代表官方成绩或难度等值。",
     ...(paper.testId==="esat" ? ["无计算器；各模块独立计时，时间不能互相挪用。"] : []),
   ];

@@ -173,8 +173,8 @@ function calibrateUcatSjtDifficulty(questions: MCQQuestion[]): MCQQuestion[] {
 export const UCAT_MOCK_1: MockPaper = {
   id: "ucat-mock-1",
   testId: "ucat",
-  title: "UCAT 全真模拟卷一",
-  titleEn: "UCAT Full Mock 1",
+  title: "UCAT 范围训练一",
+  titleEn: "UCAT · Limited timed practice · ucat-mock-1",
   description: "184 道原创题，严格按现行 UCAT 四模块题量和作答时间编排，包含 Decision Making 多陈述部分得分和 SJT 相邻等级部分得分。",
   modules: [
     { id: "vr", title: "文字推理", titleEn: "Verbal Reasoning", durationSec: 22 * 60, questions: UCAT_M1_VR },
@@ -193,8 +193,8 @@ export const UCAT_MOCK_1: MockPaper = {
 export const UCAT_MOCKS_2_TO_5: MockPaper[] = UCAT_GENERATED_MOCKS.map((generated) => ({
   id: `ucat-mock-${generated.number}`,
   testId: "ucat",
-  title: `UCAT 全真模拟卷${["", "", "二", "三", "四", "五"][generated.number]}`,
-  titleEn: `UCAT Full Mock ${generated.number}`,
+  title: `UCAT 范围训练${["", "", "二", "三", "四", "五"][generated.number]}`,
+  titleEn: `UCAT · Limited timed practice · ucat-mock-${generated.number}`,
   description: "原创 UCAT 四模块固定卷，严格按现行题量、作答时间、Decision Making 部分得分与 SJT 相邻等级得分规则编排。",
   modules: [
     { id: "vr", title: "文字推理", titleEn: "Verbal Reasoning", durationSec: 22 * 60, questions: generated.vr },
@@ -237,7 +237,7 @@ export const ESAT_MOCK_2: MockPaper = {
   title: "ESAT 模拟卷二",
   titleEn: "ESAT Mock Paper 2",
   description:
-    "第二套完整模拟卷：每个模块 27 题、40 分钟独立计时、五选一、无负分。题目与模拟卷一及练习题库均不重复，可用于二次限时模拟、检验进步。",
+    "第二套完整模拟卷：每个模块 27 题、40 分钟独立计时、五选一、无负分。题目与模拟卷一及练习题库均不重复，可用于二次计时模拟、检验进步。",
   modules: [
     {
       id: "math",
@@ -312,7 +312,7 @@ export const ESAT_MOCK_5: MockPaper = {
   title: "ESAT 模拟卷五（工程方向 · 对标 ENGAA）",
   titleEn: "ESAT Mock Paper 5 (Engineering)",
   description:
-    "工程方向完整模拟卷，参照剑桥 ENGAA 真题的题型、考点与难度校准（题目全新原创，未照搬真题，也不与练习题库及其他模拟卷重复）。数学 + 物理各 27 题、每模块 40 分钟独立计时、五选一、无负分。",
+    "工程方向完整模拟卷，参照剑桥 ENGAA 官方公开历年卷的题型、考点与难度校准（题目全新原创，未照搬官方公开历年卷，也不与练习题库及其他模拟卷重复）。数学 + 物理各 27 题、每模块 40 分钟独立计时、五选一、无负分。",
   modules: [
     {
       id: "math",
@@ -337,7 +337,7 @@ export const ESAT_MOCK_6: MockPaper = {
   title: "ESAT 模拟卷六（后期趋势卷 · 对标 2019–2023）",
   titleEn: "ESAT Mock Paper 6 (Recent-trend)",
   description:
-    "依据 ENGAA 2016–2023 真题演变设计：出题人自 2019 年将卷子由 54 题/80 分钟改为 40 题/60 分钟，以「少而精、多步推理」的更硬题目补偿，并加重进阶数学与电路/波/热。本卷据此校准，难度偏高、综合多步题为主。数学 + 物理各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，与真题及其他卷均不重复。",
+    "依据 ENGAA 2016–2023 官方公开历年卷演变设计：出题人自 2019 年将卷子由 54 题/80 分钟改为 40 题/60 分钟，以「少而精、多步推理」的更硬题目补偿，并加重进阶数学与电路/波/热。本卷据此校准，难度偏高、综合多步题为主。数学 + 物理各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，与官方公开历年卷及其他卷均不重复。",
   modules: [
     { id: "math", title: "数学（含进阶）", titleEn: "Mathematics (incl. advanced)", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK6_MATH) },
     { id: "physics", title: "物理（含进阶）", titleEn: "Physics (incl. advanced)", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK6_PHYS) },
@@ -350,7 +350,7 @@ export const ESAT_MOCK_7: MockPaper = {
   title: "ESAT 模拟卷七（高频核心卷 · 跨 2016–2023）",
   titleEn: "ESAT Mock Paper 7 (High-frequency core)",
   description:
-    "提取 ENGAA 2016–2023 八年真题中跨年稳定、几乎每年必考的「高频核心」考点，组成的打基本功均衡卷（与偏难的卷六互补）。数学 + 物理各 27 题、每模块 40 分钟、五选一、无负分。难度以基础—中等为主。题目全新原创，与真题及其他卷均不重复。",
+    "提取 ENGAA 2016–2023 八年官方公开历年卷中跨年稳定、几乎每年必考的「高频核心」考点，组成的打基本功均衡卷（与偏难的卷六互补）。数学 + 物理各 27 题、每模块 40 分钟、五选一、无负分。难度以基础—中等为主。题目全新原创，与官方公开历年卷及其他卷均不重复。",
   modules: [
     { id: "math", title: "数学（高频核心）", titleEn: "Mathematics (core)", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK7_MATH) },
     { id: "physics", title: "物理（高频核心）", titleEn: "Physics (core)", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK7_PHYS) },
@@ -363,7 +363,7 @@ export const ESAT_MOCK_8: MockPaper = {
   title: "ESAT 模拟卷八（自然科学方向 · 数学 + 化学 · 对标 NSAA）",
   titleEn: "ESAT Mock Paper 8 (Natural Sciences · Chemistry)",
   description:
-    "依据 NSAA 2016–2023 真题校准的自然科学方向卷，补足化学（与工程卷五/六/七的数理侧互补）。数学 + 化学各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，与真题及其他卷均不重复。",
+    "依据 NSAA 2016–2023 官方公开历年卷校准的自然科学方向卷，补足化学（与工程卷五/六/七的数理侧互补）。数学 + 化学各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，与官方公开历年卷及其他卷均不重复。",
   modules: [
     { id: "math", title: "数学", titleEn: "Mathematics", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK8_MATH) },
     { id: "chemistry", title: "化学", titleEn: "Chemistry", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK8_CHEM) },
@@ -376,7 +376,7 @@ export const ESAT_MOCK_9: MockPaper = {
   title: "ESAT 模拟卷九（自然科学方向 · 数学 + 生物 · 对标 NSAA）",
   titleEn: "ESAT Mock Paper 9 (Natural Sciences · Biology)",
   description:
-    "依据 NSAA 2016–2023 真题校准的自然科学方向卷，补足生物（与化学卷八、工程卷共同构成完整科目覆盖）。数学 + 生物各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，与真题及其他卷均不重复。",
+    "依据 NSAA 2016–2023 官方公开历年卷校准的自然科学方向卷，补足生物（与化学卷八、工程卷共同构成完整科目覆盖）。数学 + 生物各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，与官方公开历年卷及其他卷均不重复。",
   modules: [
     { id: "math", title: "数学", titleEn: "Mathematics", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK9_MATH) },
     { id: "biology", title: "生物", titleEn: "Biology", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK9_BIO) },
@@ -389,7 +389,7 @@ export const ESAT_MOCK_10: MockPaper = {
   title: "ESAT 模拟卷十（物理考纲补全卷 · 磁学 + 热/物质/波/放射性）",
   titleEn: "ESAT Mock Paper 10 (Physics spec completion)",
   description:
-    "对照官方 ESAT 物理考纲（P1–P7）审计题库后补齐薄弱考点的专项卷：模块一为磁学与电磁（官方 P2，此前完全缺失），模块二覆盖热物理、物质、波与放射性。各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，仅以官方考纲做结构校准，未照搬任何指南或真题。",
+    "对照官方 ESAT 物理考纲（P1–P7）审计题库后补齐薄弱考点的专项卷：模块一为磁学与电磁（官方 P2，此前完全缺失），模块二覆盖热物理、物质、波与放射性。各 27 题、每模块 40 分钟、五选一、无负分。题目全新原创，仅以官方考纲做结构校准，未照搬任何指南或官方公开历年卷。",
   modules: [
     { id: "magnetism", title: "磁学与电磁", titleEn: "Magnetism & Electromagnetism", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK10_MAG) },
     { id: "science", title: "热 / 物质 / 波 / 放射性", titleEn: "Thermal / Matter / Waves / Radioactivity", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MK10_SCI) },
@@ -401,7 +401,7 @@ export const ESAT_MATH_INTENSIFICATION_1: MockPaper = {
   testId: "esat",
   title: "ESAT 数学高压强化卷一",
   titleEn: "ESAT Mathematics Pressure Paper 1",
-  description: "保持官方数学模块的 27 题、40 分钟节奏，增加多步推理、参数问题以及微分、积分与优化题的密度。题目为原创强化训练，不冒充官方真题。",
+  description: "保持官方数学模块的 27 题、40 分钟节奏，增加多步推理、参数问题以及微分、积分与优化题的密度。题目为原创强化训练，不冒充官方公开历年卷。",
   modules: [{ id: "math-intensification-1", title: "数学高压模块一", titleEn: "Mathematics Pressure Module 1", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MATH_PRESSURE_1) }],
   formatType: "extension",
 };
@@ -411,7 +411,7 @@ export const ESAT_MATH_INTENSIFICATION_2: MockPaper = {
   testId: "esat",
   title: "ESAT 数学高压强化卷二",
   titleEn: "ESAT Mathematics Pressure Paper 2",
-  description: "第二套高难度数学限时卷，重点检验微积分迁移、代数参数、概率统计与几何综合能力。题目为原创强化训练，不冒充官方真题。",
+  description: "第二套高难度数学计时卷，重点检验微积分迁移、代数参数、概率统计与几何综合能力。题目为原创强化训练，不冒充官方公开历年卷。",
   modules: [{ id: "math-intensification-2", title: "数学高压模块二", titleEn: "Mathematics Pressure Module 2", durationSec: 40 * 60, questions: balanceEsatAnswers(ESAT_MATH_PRESSURE_2) }],
   formatType: "extension",
 };
@@ -422,7 +422,7 @@ export const MAT_MOCK_1: MockPaper = {
   title: "MAT 模拟卷一（选择部分 25 题 · 对标真实 MAT 结构）",
   titleEn: "MAT Mock Paper 1 (25 multiple-choice)",
   description:
-    "对标真实 Oxford MAT：25 道五选一（A–E）、每题 2–3 分、无负分。真实 MAT 另含 2 道长题（Q26/27，共 30 分），因模考模块仅支持选择题，长题请到 MAT 练习库单独训练。题目全新原创，仅以官方结构与考纲做校准，未照搬任何真题。",
+    "对标真实 Oxford MAT：25 道五选一（A–E）、每题 2–3 分、无负分。真实 MAT 另含 2 道长题（Q26/27，共 30 分），因模考模块仅支持选择题，长题请到 MAT 练习库单独训练。题目全新原创，仅以官方结构与考纲做校准，未照搬任何官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 90 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 90 * 60, questions: MAT_MK1_MCQ },
   ],
@@ -434,7 +434,7 @@ export const PAT_MOCK_4: MockPaper = {
   title: "PAT 模拟卷4（选择部分 25 题）",
   titleEn: "PAT Mock Paper 4 (25 multiple-choice)",
   description:
-    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬真题。",
+    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 60 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 60 * 60, questions: PAT_MK4_MCQ },
   ],
@@ -446,7 +446,7 @@ export const PAT_MOCK_5: MockPaper = {
   title: "PAT 模拟卷5（选择部分 25 题）",
   titleEn: "PAT Mock Paper 5 (25 multiple-choice)",
   description:
-    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬真题。",
+    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 60 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 60 * 60, questions: PAT_MK5_MCQ },
   ],
@@ -458,7 +458,7 @@ export const PAT_MOCK_1: MockPaper = {
   title: "PAT 模拟卷1（选择部分 25 题）",
   titleEn: "PAT Mock Paper 1 (25 multiple-choice)",
   description:
-    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬真题。",
+    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 60 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 60 * 60, questions: PAT_MK1_MCQ },
   ],
@@ -470,7 +470,7 @@ export const PAT_MOCK_2: MockPaper = {
   title: "PAT 模拟卷2（选择部分 25 题）",
   titleEn: "PAT Mock Paper 2 (25 multiple-choice)",
   description:
-    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬真题。",
+    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 60 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 60 * 60, questions: PAT_MK2_MCQ },
   ],
@@ -482,7 +482,7 @@ export const PAT_MOCK_3: MockPaper = {
   title: "PAT 模拟卷3（选择部分 25 题）",
   titleEn: "PAT Mock Paper 3 (25 multiple-choice)",
   description:
-    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬真题。",
+    "对标牛津 PAT 结构：25 道五选一，覆盖力学/电磁/波动/热力学/现代物理/数学工具。题目由生成器出题、精确算术计算答案，经独立复核；仅以官方考纲校准，未照搬官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 60 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 60 * 60, questions: PAT_MK3_MCQ },
   ],
@@ -706,7 +706,7 @@ export const BPHO_R2_MOCK_1: MockPaper = {
   title: "BPhO Round 2 模拟卷1（主题阶梯）",
   titleEn: "BPhO Round 2 Mock 1",
   description:
-    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为一个「链式选择题阶梯」——沿真题的推导路径逐级上难度（含估算与极限思想），支持自动判分。真实 R2 需完整手写推导：请配合官方历年真题练习书写。",
+    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为一个「链式选择题阶梯」——沿官方公开历年卷的推导路径逐级上难度（含估算与极限思想），支持自动判分。真实 R2 需完整手写推导：请配合官方公开历年卷练习书写。",
   modules: [
     { id: "t1", title: "第1题 · 太空电梯", titleEn: "Q1 · Space Elevator", durationSec: 45 * 60, questions: BPHO_R2M1_T1 },
     { id: "t2", title: "第2题 · 白炽灯丝的物理", titleEn: "Q2 · Physics of a Filament", durationSec: 45 * 60, questions: BPHO_R2M1_T2 },
@@ -721,7 +721,7 @@ export const BPHO_R2_MOCK_2: MockPaper = {
   title: "BPhO Round 2 模拟卷2（主题阶梯）",
   titleEn: "BPhO Round 2 Mock 2",
   description:
-    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为一个「链式选择题阶梯」——沿真题的推导路径逐级上难度（含估算与极限思想），支持自动判分。真实 R2 需完整手写推导：请配合官方历年真题练习书写。",
+    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为一个「链式选择题阶梯」——沿官方公开历年卷的推导路径逐级上难度（含估算与极限思想），支持自动判分。真实 R2 需完整手写推导：请配合官方公开历年卷练习书写。",
   modules: [
     { id: "t1", title: "第1题 · 单摆的极限", titleEn: "Q1 · Pendulum at Large Angle", durationSec: 45 * 60, questions: BPHO_R2M2_T1 },
     { id: "t2", title: "第2题 · 大气有多厚", titleEn: "Q2 · Scale Height of the Atmosphere", durationSec: 45 * 60, questions: BPHO_R2M2_T2 },
@@ -736,7 +736,7 @@ export const BPHO_R2_MOCK_3: MockPaper = {
   title: "BPhO Round 2 模拟卷3（主题阶梯）",
   titleEn: "BPhO Round 2 Mock 3",
   description:
-    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为「链式选择题阶梯」，沿推导路径逐级上难度（含估算与极限思想）。真实 R2 需完整手写推导：请配合练习区的 R2 风格阶梯长题与官方历年真题练习书写。",
+    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为「链式选择题阶梯」，沿推导路径逐级上难度（含估算与极限思想）。真实 R2 需完整手写推导：请配合练习区的 R2 风格阶梯长题与官方公开历年卷练习书写。",
   modules: [
     { id: "t1", title: "第1题 · 引力弹弓", titleEn: "Q1 · Gravity Assist", durationSec: 45 * 60, questions: BPHO_R2M3_T1 },
     { id: "t2", title: "第2题 · 一杯咖啡的冷却", titleEn: "Q2 · Cooling of a Coffee Cup", durationSec: 45 * 60, questions: BPHO_R2M3_T2 },
@@ -751,7 +751,7 @@ export const BPHO_R2_MOCK_4: MockPaper = {
   title: "BPhO Round 2 模拟卷4（主题阶梯）",
   titleEn: "BPhO Round 2 Mock 4",
   description:
-    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为「链式选择题阶梯」，沿推导路径逐级上难度（含估算与极限思想）。真实 R2 需完整手写推导：请配合练习区的 R2 风格阶梯长题与官方历年真题练习书写。",
+    "对标真实 Round 2：3 小时、4 道引导式主题长题、全部必做（每题约 45 分钟）。本卷把每道长题化为「链式选择题阶梯」，沿推导路径逐级上难度（含估算与极限思想）。真实 R2 需完整手写推导：请配合练习区的 R2 风格阶梯长题与官方公开历年卷练习书写。",
   modules: [
     { id: "t1", title: "第1题 · 蹦极的物理", titleEn: "Q1 · Physics of Bungee Jumping", durationSec: 45 * 60, questions: BPHO_R2M4_T1 },
     { id: "t2", title: "第2题 · 人体这台热机", titleEn: "Q2 · The Human Heat Engine", durationSec: 45 * 60, questions: BPHO_R2M4_T2 },
@@ -835,7 +835,7 @@ export const MAT_MOCK_2: MockPaper = {
   title: "MAT 模拟卷2（选择部分 25 题）",
   titleEn: "MAT Mock Paper 2 (25 multiple-choice)",
   description:
-    "对标真实 Oxford MAT 结构：25 道五选一（A–E）、每题 2–3 分、无负分。题目由生成器出题、sympy 计算答案，经多轮独立复核；仅以官方结构与考纲做校准，未照搬任何真题。",
+    "对标真实 Oxford MAT 结构：25 道五选一（A–E）、每题 2–3 分、无负分。题目由生成器出题、sympy 计算答案，经多轮独立复核；仅以官方结构与考纲做校准，未照搬任何官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 90 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 90 * 60, questions: MAT_MK2_MCQ },
   ],
@@ -847,7 +847,7 @@ export const MAT_MOCK_3: MockPaper = {
   title: "MAT 模拟卷3（选择部分 25 题）",
   titleEn: "MAT Mock Paper 3 (25 multiple-choice)",
   description:
-    "对标真实 Oxford MAT 结构：25 道五选一（A–E）、每题 2–3 分、无负分。题目由生成器出题、sympy 计算答案，经多轮独立复核；仅以官方结构与考纲做校准，未照搬任何真题。",
+    "对标真实 Oxford MAT 结构：25 道五选一（A–E）、每题 2–3 分、无负分。题目由生成器出题、sympy 计算答案，经多轮独立复核；仅以官方结构与考纲做校准，未照搬任何官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 90 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 90 * 60, questions: MAT_MK3_MCQ },
   ],
@@ -859,7 +859,7 @@ export const MAT_MOCK_4: MockPaper = {
   title: "MAT 模拟卷4（选择部分 25 题）",
   titleEn: "MAT Mock Paper 4 (25 multiple-choice)",
   description:
-    "对标真实 Oxford MAT 结构：25 道五选一（A–E）、每题 2–3 分、无负分。题目由生成器出题、sympy 计算答案，经多轮独立复核；仅以官方结构与考纲做校准，未照搬任何真题。",
+    "对标真实 Oxford MAT 结构：25 道五选一（A–E）、每题 2–3 分、无负分。题目由生成器出题、sympy 计算答案，经多轮独立复核；仅以官方结构与考纲做校准，未照搬任何官方公开历年卷。",
   modules: [
     { id: "mcq", title: "选择题（25 题 / 90 分钟）", titleEn: "Multiple Choice (Q1–25)", durationSec: 90 * 60, questions: MAT_MK4_MCQ },
   ],
@@ -871,7 +871,7 @@ export const TMUA_MOCK_2: MockPaper = {
   title: "TMUA 模拟卷二（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 2 (Applications + Reasoning)",
   description:
-    "第二套完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与模拟卷一、练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "第二套完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与模拟卷一、练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK2_P1.slice(0, 12), ...TMUA_MK2_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK2_P2.slice(0, 12), ...TMUA_MK2_P2_CALIBRATED] },
@@ -884,7 +884,7 @@ export const TMUA_MOCK_3: MockPaper = {
   title: "TMUA 模拟卷三（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 3 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK3_P1.slice(0, 12), ...TMUA_MK3_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK3_P2.slice(0, 12), ...TMUA_MK3_P2_CALIBRATED] },
@@ -897,7 +897,7 @@ export const TMUA_MOCK_4: MockPaper = {
   title: "TMUA 模拟卷四（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 4 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK4_P1.slice(0, 10), ...TMUA_MK4_P1_FINAL] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK4_P2.slice(0, 10), ...TMUA_MK4_P2_FINAL] },
@@ -910,7 +910,7 @@ export const TMUA_MOCK_5: MockPaper = {
   title: "TMUA 模拟卷五（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 5 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK5_P1.slice(0, 12), ...TMUA_MK5_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK5_P2.slice(0, 12), ...TMUA_MK5_P2_CALIBRATED] },
@@ -923,7 +923,7 @@ export const TMUA_MOCK_6: MockPaper = {
   title: "TMUA 模拟卷六（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 6 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK6_P1.slice(0, 12), ...TMUA_MK6_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK6_P2.slice(0, 12), ...TMUA_MK6_P2_CALIBRATED] },
@@ -936,7 +936,7 @@ export const TMUA_MOCK_7: MockPaper = {
   title: "TMUA 模拟卷七（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 7 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK7_P1.slice(0, 12), ...TMUA_MK7_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK7_P2.slice(0, 12), ...TMUA_MK7_P2_CALIBRATED] },
@@ -949,7 +949,7 @@ export const TMUA_MOCK_8: MockPaper = {
   title: "TMUA 模拟卷八（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 8 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK8_P1.slice(0, 12), ...TMUA_MK8_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK8_P2.slice(0, 12), ...TMUA_MK8_P2_CALIBRATED] },
@@ -962,7 +962,7 @@ export const TMUA_MOCK_9: MockPaper = {
   title: "TMUA 模拟卷九（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 9 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK9_P1.slice(0, 12), ...TMUA_MK9_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK9_P2.slice(0, 12), ...TMUA_MK9_P2_CALIBRATED] },
@@ -975,7 +975,7 @@ export const TMUA_MOCK_10: MockPaper = {
   title: "TMUA 模拟卷十（数学应用 + 数学推理）",
   titleEn: "TMUA Mock Paper 10 (Applications + Reasoning)",
   description:
-    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以真题题型与结构做校准。",
+    "完整 TMUA 计时模考：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。与其它卷及练习题均不重复。题目全新原创，仅以官方公开历年卷题型与结构做校准。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK10_P1.slice(0, 12), ...TMUA_MK10_P1_CALIBRATED] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK10_P2.slice(0, 10), ...TMUA_MK10_P2_CALIBRATED] },
@@ -988,7 +988,7 @@ export const TMUA_MOCK_1: MockPaper = {
   title: "TMUA 模拟卷一（数学应用 + 数学推理 · 对标真实两卷结构）",
   titleEn: "TMUA Mock Paper 1 (Applications + Reasoning)",
   description:
-    "对标真实 TMUA：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。Paper 1 考数学应用，Paper 2 考数学推理与逻辑（命题/逆否/必要充分/反例/证明）。题目全新原创，仅以官方考纲与结构做校准，未照搬任何真题。",
+    "对标真实 TMUA：两卷各 20 题、各 75 分钟、无负分、无计算器；选项按题型使用 A–E 至 A–H。Paper 1 考数学应用，Paper 2 考数学推理与逻辑（命题/逆否/必要充分/反例/证明）。题目全新原创，仅以官方考纲与结构做校准，未照搬任何官方公开历年卷。",
   modules: [
     { id: "paper1", title: "Paper 1：数学应用", titleEn: "Paper 1: Applications of Mathematical Knowledge", durationSec: 75 * 60, questions: [...TMUA_MK1_P1.slice(0, 10), ...TMUA_MK1_P1_FINAL] },
     { id: "paper2", title: "Paper 2：数学推理", titleEn: "Paper 2: Mathematical Reasoning", durationSec: 75 * 60, questions: [...TMUA_MK1_P2.slice(0, 10), ...TMUA_MK1_P2_FINAL] },
@@ -1042,10 +1042,10 @@ export const BMO_MOCK_8: MockPaper = {
 export const TMUA_CALIBRATION_1: MockPaper = {
   id: "tmua-calibration-1",
   testId: "tmua",
-  title: "TMUA 原创校准卷一（真题结构基准）",
+  title: "TMUA 原创校准卷一（官方公开历年卷结构基准）",
   titleEn: "TMUA Calibration Paper 1 (Official-structure benchmark)",
   description:
-    "依据 2016-2023 真题结构与 2025 官方考纲重新校准的原创完整套卷。Paper 1 与 Paper 2 各 20 题、各 75 分钟、无计算器、无负分；选项按题目需要使用 A-E 至 A-H。题目只借鉴官方题型结构、推理密度与干扰项逻辑，不复制真题题面、数值或解答。",
+    "依据 2016-2023 官方公开历年卷结构与 2025 官方考纲重新校准的原创完整套卷。Paper 1 与 Paper 2 各 20 题、各 75 分钟、无计算器、无负分；选项按题目需要使用 A-E 至 A-H。题目只借鉴官方题型结构、推理密度与干扰项逻辑，不复制官方公开历年卷题面、数值或解答。",
   formatType: "current",
   instructions: [
     "每个 Paper 独立计时 75 分钟。",
@@ -1089,7 +1089,7 @@ export const ESAT_GAP_BIOLOGY_PAPER: MockPaper = {
 };
 
 const BMO1_WRITTEN_DESC =
-  "按现行 BMO1 结构编排的固定书面模拟卷：3.5 小时、6 道完整证明题、每题 10 分。题目为桥申原创并经题库审计，不是 UKMT 官方历年真题；固定题序便于复盘、复测和比较进步。交卷后按证明步骤评分，AI 不可用时提供评分要点自评且不计零分。";
+  "按现行 BMO1 结构编排的固定书面模拟卷：3.5 小时、6 道完整证明题、每题 10 分。题目为桥申原创并经题库审计，不是 UKMT 官方公开历年卷；固定题序便于复盘、复测和比较进步。交卷后按证明步骤评分，AI 不可用时提供评分要点自评且不计零分。";
 
 export const BMO1_WRITTEN_PAPER_1: MockPaper = {
   id: "bmo1-written-1", testId: "bmo", title: "BMO1 固定书面卷一（结构校准）", titleEn: "BMO1 Written Mock 1",
@@ -1110,7 +1110,7 @@ export const BMO1_WRITTEN_PAPER_3: MockPaper = {
 };
 
 const BPHO_WRITTEN_DESC =
-  "固定原创书面套卷，按 Section 1 短答与 Section 2 长题组织。学生直接输入推导过程，交卷后按物理原理、关键步骤和最终结论分步评分；本卷不是历年真题。";
+  "固定原创书面套卷，按 Section 1 短答与 Section 2 长题组织。学生直接输入推导过程，交卷后按物理原理、关键步骤和最终结论分步评分；本卷不是官方公开历年卷。";
 
 export const BPHO_WRITTEN_PAPER_1: MockPaper = {
   id: "bpho-written-1", testId: "bpho", title: "BPhO 固定书面套卷一", titleEn: "BPhO Fixed Written Paper 1",
@@ -1140,7 +1140,7 @@ export const BPHO_WRITTEN_PAPER_3: MockPaper = {
 };
 
 const BMO_R2_MOCK_DESC =
-  "对标真实 BMO2：3.5 小时、4 道主题证明长题、每题 10 分、IMO 选拔级难度。本卷把每个主题化为一个「链式选择题阶梯」——沿推导路径逐级上难度，支持自动判分。真实 R2 需完整手写证明：请配合练习区的 8 道 BMO2 风格长题与官方历年真题练习书写。题目 100% 原创，仅以 2006–2026 年 BMO2 真题做主题与难度校准。";
+  "对标真实 BMO2：3.5 小时、4 道主题证明长题、每题 10 分、IMO 选拔级难度。本卷把每个主题化为一个「链式选择题阶梯」——沿推导路径逐级上难度，支持自动判分。真实 R2 需完整手写证明：请配合练习区的 8 道 BMO2 风格长题与官方公开历年卷练习书写。题目 100% 原创，仅以 2006–2026 年 BMO2 官方公开历年卷做主题与难度校准。";
 
 export const BMO_R2_MOCK_1: MockPaper = {
   id: "bmo-r2-mock-1", testId: "bmo", title: "BMO Round 2 模拟卷一（主题阶梯）", titleEn: "BMO Round 2 Mock 1",
@@ -1269,7 +1269,7 @@ const stepPaper = (number: number, level: 2 | 3, questions: Question[]): MockPap
   testId: "step",
   title: `STEP ${level} 固定书面套卷 ${number}`,
   titleEn: `STEP ${level} Fixed Written Paper ${number}`,
-  description: `按现行 STEP ${level} 结构编排：3 小时、12 道书面长题（8 道纯数、2 道力学、2 道统计与概率），最终成绩只取最高 6 题，每题 20 分。题目为桥申原创固定题组，不是 OCR 官方历年真题。`,
+  description: `按现行 STEP ${level} 结构编排：3 小时、12 道书面长题（8 道纯数、2 道力学、2 道统计与概率），最终成绩只取最高 6 题，每题 20 分。题目为桥申原创固定题组，不是 OCR 官方公开历年卷。`,
   modules: [{ id: "written", title: "完整书面卷（12 题 / 最高六题计分）", titleEn: "Full written paper", durationSec: 180 * 60, questions }],
   instructions: [
     "先浏览全部 12 题，再选择最有把握的题目作答；不要求完成全部题目。",
