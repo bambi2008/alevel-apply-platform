@@ -2,6 +2,7 @@ import { Prisma, type PrismaClient, type StudyAttempt } from "@prisma/client";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { isMembershipActive, membershipFailureCode, type MembershipFailureCode } from "@/lib/membership/policy";
+import { readGrantedMembership } from "@/lib/membership/grants";
 import { getReleasedPracticeQuestions } from "./practice-banks";
 import { getMockPaper } from "./mock-papers";
 import { getQuestionById } from "./lookup";
@@ -36,8 +37,8 @@ export class StudyAccessError extends Error {
   constructor(public readonly code: MembershipFailureCode | "not_found" | "invalid_selection" | "submit_whole_paper" | "already_submitted", public readonly status: number) { super(code); }
 }
 
-async function assertActive(client: Pick<Prisma.TransactionClient, "membership">, userId: string, now: Date) {
-  const membership = await client.membership.findUnique({ where: { userId } });
+async function assertActive(client: Pick<Prisma.TransactionClient, "membership" | "membershipGrant">, userId: string, now: Date) {
+  const membership = await readGrantedMembership(client, userId, now);
   if (!isMembershipActive(membership, now)) throw new StudyAccessError(membershipFailureCode(membership, now), 402);
 }
 

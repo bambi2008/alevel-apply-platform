@@ -3,6 +3,7 @@ import { Prisma, type AiFeedbackKind, type PrismaClient } from "@prisma/client";
 import { beijingDay } from "@/lib/beijing-time";
 import { db } from "@/lib/db";
 import { isMembershipActive } from "@/lib/membership/policy";
+import { readGrantedMembership } from "@/lib/membership/grants";
 import { PLAN_QUOTAS } from "@/lib/plans";
 
 const CACHE_TTL_MS = 365 * 86_400_000;
@@ -43,7 +44,7 @@ export async function reserveFeedback(input: { userId: string; cacheKey: string;
   return client.$transaction(async tx => {
     const user = await tx.$queryRaw<Array<{ id: string }>>(Prisma.sql`SELECT "id" FROM "User" WHERE "id" = ${input.userId} FOR UPDATE`);
     if (!user.length) return { state: "membership_required" } as const;
-    const membership = await tx.membership.findUnique({ where: { userId: input.userId } });
+    const membership = await readGrantedMembership(tx, input.userId, now);
     if (!isMembershipActive(membership, now)) return { state: membership?.plan === "trial" ? "trial_expired" : "membership_required" } as const;
     const existing = await tx.aiFeedbackUse.findUnique({ where: { userId_cacheKey: { userId: input.userId, cacheKey: input.cacheKey } } });
     if (existing) {

@@ -4,6 +4,10 @@ import { afterAll,beforeEach,describe,expect,it,vi } from "vitest";
 import { createStripeCheckout } from "@/lib/payments/checkout";
 import { reconcileStripeOrder } from "@/lib/payments/reconcile";
 import { isMembershipActive,TRIAL_DURATION_MS } from "@/lib/membership/policy";
+import { membershipAccess } from "@/lib/membership/access";
+import { startStudyAttempt } from "@/lib/tests/study-attempts";
+import { getReleasedPracticeQuestions } from "@/lib/tests/practice-banks";
+import { reserveFeedback } from "@/lib/ai/feedback-quota";
 
 const fixture=process.env.MEMBERSHIP_TEST_DATABASE_URL;
 if(fixture){const u=new URL(fixture);if(!["localhost","127.0.0.1"].includes(u.hostname)||!/^\/qiaoshen_membership_\d+_test$/.test(u.pathname))throw Error("Unsafe Stripe fixture");}
@@ -101,6 +105,32 @@ describe.skipIf(!db)("Stripe PostgreSQL order and entitlement boundaries",()=>{
     const later=new Date(+now+TRIAL_DURATION_MS+1000);await reconcileStripeOrder(first.id,{},db!,stripe,later);
     const m=await db!.membership.findUniqueOrThrow({where:{userId}});expect(isMembershipActive(m,later)).toBe(false);
     expect(m.startsAt).toEqual((await db!.membershipGrant.findUniqueOrThrow({where:{orderId:second.id}})).startsAt);
+  });
+  it("activates a retained future renewal after a refund during the trial without another provider event",async()=>{
+    const first=await paid("first");const second=await paid("second");
+    charge(first.checkoutSessionId!).amount_refunded=39900;
+    await reconcileStripeOrder(first.id,{},db!,stripe,now);
+    expect((await db!.membership.findUniqueOrThrow({where:{userId}})).plan).toBe("trial");
+    const grant=await db!.membershipGrant.findUniqueOrThrow({where:{orderId:second.id}});
+    const gap=new Date(+now+TRIAL_DURATION_MS+1000);
+    expect((await membershipAccess(userId,gap,db!)).active).toBe(false);
+    const active=await membershipAccess(userId,new Date(+grant.startsAt+1000),db!);
+    expect(active.active).toBe(true);
+    expect(active.membership?.endsAt).toEqual(grant.endsAt);
+    const future=new Date(+grant.startsAt+1000);
+    const question=getReleasedPracticeQuestions("tmua")[0];
+    await startStudyAttempt(userId,{mode:"practice",testId:"tmua",questionIds:[question.id],locale:"en"},db!,future);
+    expect(await db!.studyAttempt.count({where:{userId}})).toBe(1);
+    expect((await reserveFeedback({userId,cacheKey:"retained-renewal",kind:"general"},db!,future)).state).toBe("reserved");
+  });
+  it("extends the actual active grant when a new purchase follows a previously refunded gap",async()=>{
+    const first=await paid("first");const second=await paid("second");
+    charge(first.checkoutSessionId!).amount_refunded=39900;
+    await reconcileStripeOrder(first.id,{},db!,stripe,now);
+    const retained=await db!.membershipGrant.findUniqueOrThrow({where:{orderId:second.id}});
+    const third=await paid("third",new Date(+retained.startsAt+1000));
+    const renewal=await db!.membershipGrant.findUniqueOrThrow({where:{orderId:third.id}});
+    expect(renewal.startsAt).toEqual(retained.endsAt);
   });
   it("suspends the disputed order and restores its original interval when the dispute is won",async()=>{
     const o=await paid();const original=await db!.membership.findUniqueOrThrow({where:{userId}});

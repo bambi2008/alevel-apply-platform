@@ -28,6 +28,22 @@ export function effectiveGrantWindow(grants: MembershipGrant[], now: Date) {
   return groups.find(g => isMembershipActive(g,now)) ?? groups.find(g => +g.startsAt > +now) ?? groups.at(-1) ?? null;
 }
 
+/** An expired projection can precede a retained paid interval after a refund. */
+export async function readGrantedMembership(
+  client: Pick<Prisma.TransactionClient, "membership" | "membershipGrant">,
+  userId: string,
+  now: Date,
+): Promise<Pick<MembershipGrant, "plan" | "startsAt" | "endsAt"> | null> {
+  const current = await client.membership.findUnique({
+    where: { userId }, select: { plan: true, startsAt: true, endsAt: true },
+  });
+  if (isMembershipActive(current, now)) return current;
+  const grants = await client.membershipGrant.findMany({ where: { userId } });
+  if (!grants.length) return current;
+  const window = effectiveGrantWindow(grants, now);
+  return window ? { plan: window.plan, startsAt: window.startsAt, endsAt: window.endsAt } : null;
+}
+
 export async function refreshGrantedMembership(tx: Prisma.TransactionClient, userId: string, now = new Date()) {
   const grants = await tx.membershipGrant.findMany({ where: { userId } });
   const window = effectiveGrantWindow(grants,now);
@@ -43,6 +59,7 @@ export async function grantCalendarPass(tx: Prisma.TransactionClient, input: {
   const existing = await tx.membershipGrant.findUnique({ where: { id: input.id } });
   if (existing) return existing;
   await preserveBaseline(tx,input.userId);
+  await refreshGrantedMembership(tx,input.userId,input.now);
   const current = await tx.membership.findUnique({ where:{userId:input.userId} });
   const window = seasonPassWindow(current,input.now,input.months);
   const grant = await tx.membershipGrant.create({ data:{

@@ -33,16 +33,21 @@ export function PaymentStatus({ initial, en }: { initial: Status; en: boolean })
     : null;
   const labels = en ? { pending: "Pending", paid: "Paid", failed: "Failed", closed: "Closed" }
     : { pending: "待处理", paid: "已支付", failed: "未完成", closed: "已关闭" };
+  const refunded = order.refundedAmountFen ?? 0;
+  const fullyRefunded = order.amountFen > 0 && refunded >= order.amountFen;
+  const statusLabel = fullyRefunded ? (en ? "Refunded" : "已退款")
+    : refunded > 0 ? (en ? "Paid · partially refunded" : "已支付 · 部分退款") : labels[order.status];
   const disputeLabels:Record<string,string>=en?{needs_response:"Response needed",under_review:"Under review",won:"Won",lost:"Lost",warning_needs_response:"Inquiry needs response",warning_under_review:"Inquiry under review",warning_closed:"Inquiry closed"}
     :{needs_response:"待回应",under_review:"审核中",won:"申诉成功",lost:"申诉失败",warning_needs_response:"查询待回应",warning_under_review:"查询审核中",warning_closed:"查询已关闭"};
   return <section className="mx-auto max-w-2xl px-5 py-12">
     <h1 className="text-3xl font-semibold">{en ? "Order" : "订单"}</h1>
-    <p className="mt-4 text-lg">{labels[order.status]}</p>
+    <p className="mt-4 text-lg">{statusLabel}</p>
     {order.testPayment&&<p className="mt-2 text-sm">{en?"Test environment · no real payment":"测试环境 · 非真实付款"}</p>}
     <p className="mt-3 text-sm">¥{order.amountFen / 100}</p>
     {!!order.refundedAmountFen&&<p role="status" className="mt-3 text-sm">{en?`Refund recorded: ¥${order.refundedAmountFen/100}`:`已记录退款：¥${order.refundedAmountFen/100}`}</p>}
     {order.disputeStatus&&order.disputeStatus!=="none"&&<p className="mt-3 text-sm">{en?"Payment dispute status":"支付争议状态"}：{disputeLabels[order.disputeStatus]??(en?"Contact support":"请联系客服")}</p>}
-    {expiry && <p className="mt-3 text-sm">{en ? `Recorded access expiry: ${expiry} (Beijing time).` : `记录的权益到期时间：${expiry}（北京时间）。`}</p>}
+    {fullyRefunded && <p className="mt-3 text-sm">{en ? "Access from this order has ended. Other valid access remains." : "此订单的付费权益已撤销，其他有效权益保留。"}</p>}
+    {expiry && !fullyRefunded && <p className="mt-3 text-sm">{en ? `Recorded access expiry: ${expiry} (Beijing time).` : `记录的权益到期时间：${expiry}（北京时间）。`}</p>}
     <p role="status" className="mt-4 text-sm">{order.status==="pending"?(en?"Access is activated only after the server confirms payment. Cancelling checkout does not charge you.":"服务器确认付款后才会开通权益。取消收银台不会扣款。"):(en?"This page shows the payment and access recorded by the server.":"本页显示服务器记录的付款与权益状态。")}</p>
     {order.stripe&&<button type="button" disabled={checking} onClick={refresh} className="btn btn-secondary mt-4">{checking?(en?"Checking…":"正在核对…"):(en?"Refresh payment status":"更新付款状态")}</button>}
     {order.status==="pending"&&order.checkoutUrl&&<a className="btn btn-primary mt-4 ml-3" href={order.checkoutUrl}>{en?"Continue to Stripe":"继续前往 Stripe"}</a>}
