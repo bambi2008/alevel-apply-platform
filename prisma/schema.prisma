@@ -96,6 +96,8 @@ model PaymentOrder {
   stripeAccountId  String?
   checkoutUrl      String?
   refundedAmountFen Int               @default(0)
+  refundLedgerReady Boolean           @default(false)
+  refundStates     StripeRefundState[]
   disputeStatus    String             @default("none")
   disputeVersion   Int                @default(0)
   reviewRequired   Boolean            @default(false)
@@ -139,6 +141,19 @@ model StripeEventReceipt {
   id          String   @id
   type        String
   processedAt DateTime @default(now())
+}
+
+// Per-refund state handles asynchronous failure without trusting stale totals.
+model StripeRefundState {
+  id        String       @id
+  orderId   String
+  order     PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  amountFen Int
+  status    String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([orderId])
 }
 
 model PaymentComplaint {

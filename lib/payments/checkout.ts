@@ -21,6 +21,7 @@ export async function createStripeCheckout(input:{userId:string;requestId:string
       requestKey,outTradeNo:`qs${randomBytes(14).toString("hex")}`,userId:input.userId,
       amountFen:offer.priceFen,months:offer.months,currency:"cny",provider:"stripe",payway:"stripe",stripeAccountId:config.accountId,
       agreedAt:now,paymentDataConsentAt:now,termsVersion:PURCHASE_TERMS_VERSION,testPayment:!config.live,
+      refundLedgerReady:true,
     }});
   });
   if(order.status!=="pending") return {orderId:order.id,checkoutUrl:null};

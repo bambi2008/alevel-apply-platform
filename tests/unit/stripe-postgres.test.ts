@@ -23,7 +23,7 @@ describe.skipIf(!db)("Stripe PostgreSQL order and entitlement boundaries",()=>{
     vi.stubEnv("STRIPE_MODE","test");vi.stubEnv("STRIPE_SECRET_KEY","sk_test_fixtureKeyWithoutNetwork123");
     vi.stubEnv("STRIPE_WEBHOOK_SECRET","whsec_fixtureSigningKey123");vi.stubEnv("STRIPE_ACCOUNT_ID","acct_fixture");
     vi.stubEnv("APP_ORIGIN","http://127.0.0.1:3147");
-    await db!.stripeEventReceipt.deleteMany();await db!.membershipGrant.deleteMany();await db!.paymentComplaint.deleteMany();await db!.paymentOrder.deleteMany();await db!.user.deleteMany();
+    await db!.stripeEventReceipt.deleteMany();await db!.stripeRefundState.deleteMany();await db!.membershipGrant.deleteMany();await db!.paymentComplaint.deleteMany();await db!.paymentOrder.deleteMany();await db!.user.deleteMany();
     const user=await db!.user.create({data:{email:"stripe-fixture@example.invalid",membership:{create:{plan:"trial",startsAt:now,endsAt:new Date(+now+TRIAL_DURATION_MS)}}}});userId=user.id;
     sessions=new Map();requests=[];
     const byKey=new Map();
@@ -36,13 +36,16 @@ describe.skipIf(!db)("Stripe PostgreSQL order and entitlement boundaries",()=>{
       },retrieve:async(id:string)=>structuredClone(sessions.get(id)),
     }},disputes:{list:async()=>({data:[{status:dispute}]})},refunds:{list:({charge:chargeId}:{charge:string})=>({autoPagingToArray:async()=>{
       const session=[...sessions.values()].find(s=>s.payment_intent&&typeof s.payment_intent!=="string"&&typeof s.payment_intent.latest_charge!=="string"&&s.payment_intent.latest_charge?.id===chargeId)!;
-      return[{status:refundStatus,amount:(session.payment_intent as Stripe.PaymentIntent).latest_charge && ((session.payment_intent as Stripe.PaymentIntent).latest_charge as Stripe.Charge).amount_refunded}];
+      const amount=((session.payment_intent as Stripe.PaymentIntent).latest_charge as Stripe.Charge).amount_refunded;
+      return amount?[{id:`re_${chargeId}${refundIdSuffix}`,status:refundStatus,amount,currency:"cny"}]:[];
     }})}} as unknown as Stripe;
     dispute="none";
     refundStatus="succeeded";
+    refundIdSuffix="";
   });
   let dispute="none";
   let refundStatus="succeeded";
+  let refundIdSuffix="";
   async function checkout(requestId="same-request"){return createStripeCheckout({userId,requestId,locale:"en"},db!,stripe,now)}
   function pay(sessionId:string){
     const s=sessions.get(sessionId)!;
@@ -86,6 +89,39 @@ describe.skipIf(!db)("Stripe PostgreSQL order and entitlement boundaries",()=>{
     const o=await paid();charge(o.checkoutSessionId!).amount_refunded=39900;refundStatus=status;
     const result=await reconcileStripeOrder(o.id,{},db!,stripe,now);expect(result!.refundedAmountFen).toBe(0);
     expect((await db!.membershipGrant.findUniqueOrThrow({where:{orderId:o.id}})).revokedAt).toBeNull();
+  });
+  it("restores access when a previously successful refund fails, and ignores stale success for that same refund",async()=>{
+    const o=await paid();const original=await db!.membership.findUniqueOrThrow({where:{userId}});
+    charge(o.checkoutSessionId!).amount_refunded=39900;
+    await reconcileStripeOrder(o.id,{},db!,stripe,now);
+    expect((await db!.membership.findUniqueOrThrow({where:{userId}})).plan).toBe("trial");
+    refundStatus="failed";
+    const recovered=await reconcileStripeOrder(o.id,{},db!,stripe,now);
+    expect(recovered!.refundedAmountFen).toBe(0);
+    expect((await db!.membership.findUniqueOrThrow({where:{userId}})).endsAt).toEqual(original.endsAt);
+    refundStatus="succeeded";
+    const stale=await reconcileStripeOrder(o.id,{},db!,stripe,now);
+    expect(stale!.refundedAmountFen).toBe(0);
+    expect((await db!.membershipGrant.findUniqueOrThrow({where:{orderId:o.id}})).revokedAt).toBeNull();
+  });
+  it("counts a new successful refund ID after an earlier refund failed",async()=>{
+    const o=await paid();charge(o.checkoutSessionId!).amount_refunded=39900;
+    refundStatus="failed";await reconcileStripeOrder(o.id,{},db!,stripe,now);
+    refundIdSuffix="_retry";refundStatus="succeeded";
+    const result=await reconcileStripeOrder(o.id,{},db!,stripe,now);
+    expect(result!.refundedAmountFen).toBe(39900);
+    expect((await db!.membershipGrant.findUniqueOrThrow({where:{orderId:o.id}})).revokedAt).not.toBeNull();
+  });
+  it("preserves historical aggregate-only refunds when no individual refund history is available",async()=>{
+    const o=await paid();charge(o.checkoutSessionId!).amount_refunded=39900;
+    await reconcileStripeOrder(o.id,{},db!,stripe,now);
+    await db!.stripeRefundState.deleteMany({where:{orderId:o.id}});
+    await db!.paymentOrder.update({where:{id:o.id},data:{refundLedgerReady:false}});
+    charge(o.checkoutSessionId!).amount_refunded=0;
+    const result=await reconcileStripeOrder(o.id,{},db!,stripe,now);
+    expect(result!.refundedAmountFen).toBe(39900);
+    expect(result!.refundLedgerReady).toBe(false);
+    expect((await db!.membershipGrant.findUniqueOrThrow({where:{orderId:o.id}})).revokedAt).not.toBeNull();
   });
   it("a full refund preserves the unexpired trial rather than deleting all membership",async()=>{
     const o=await paid();charge(o.checkoutSessionId!).amount_refunded=39900;
