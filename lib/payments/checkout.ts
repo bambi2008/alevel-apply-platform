@@ -37,6 +37,9 @@ export async function createStripeCheckout(input:{userId:string;requestId:string
   const metadata={app:"qiaoshen",orderId:order.id,outTradeNo:order.outTradeNo};
   const session=await stripe.checkout.sessions.create({
     mode:"payment",client_reference_id:order.id,metadata,payment_intent_data:{metadata},
+    // Hosted WeChat QR payments require the web client, including when
+    // Dashboard-managed dynamic payment methods select the offered wallets.
+    payment_method_options:{wechat_pay:{client:"web"}},
     ...(user.email?{customer_email:user.email}:{}),
     line_items:[{quantity:1,price_data:{currency:order.currency,unit_amount:order.amountFen,
       product_data:{name:`QiaoShen · Exam Season Pass · ${order.months} calendar months`}}}],

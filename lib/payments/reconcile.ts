@@ -13,7 +13,8 @@ const terminalRefund=new Set(["failed","canceled"]);
 
 async function mergeRefundStates(tx:Prisma.TransactionClient,order:PaymentOrder,refunds:Stripe.Refund[]) {
   for(const refund of refunds) {
-    if(!refund.id.startsWith("re_")||!Number.isSafeInteger(refund.amount)||refund.amount<=0||refund.amount>order.amountFen
+    // Canonical wallet refunds (including WeChat Pay) can use pyr_ IDs.
+    if(!/^(?:re|pyr)_/.test(refund.id)||!Number.isSafeInteger(refund.amount)||refund.amount<=0||refund.amount>order.amountFen
       ||refund.currency!==order.currency||!refund.status||!refundStatuses.has(refund.status))throw Error("Invalid canonical refund");
     const previous=await tx.stripeRefundState.findUnique({where:{id:refund.id}});
     if(previous&&(previous.orderId!==order.id||previous.amountFen!==refund.amount))throw Error("Refund identity mismatch");

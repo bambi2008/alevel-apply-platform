@@ -37,15 +37,17 @@ describe.skipIf(!db)("Stripe PostgreSQL order and entitlement boundaries",()=>{
     }},disputes:{list:async()=>({data:[{status:dispute}]})},refunds:{list:({charge:chargeId}:{charge:string})=>({autoPagingToArray:async()=>{
       const session=[...sessions.values()].find(s=>s.payment_intent&&typeof s.payment_intent!=="string"&&typeof s.payment_intent.latest_charge!=="string"&&s.payment_intent.latest_charge?.id===chargeId)!;
       const amount=((session.payment_intent as Stripe.PaymentIntent).latest_charge as Stripe.Charge).amount_refunded;
-      return amount?[{id:`re_${chargeId}${refundIdSuffix}`,status:refundStatus,amount,currency:"cny"}]:[];
+      return amount?[{id:`${refundIdPrefix}_${chargeId}${refundIdSuffix}`,status:refundStatus,amount,currency:"cny"}]:[];
     }})}} as unknown as Stripe;
     dispute="none";
     refundStatus="succeeded";
     refundIdSuffix="";
+    refundIdPrefix="re";
   });
   let dispute="none";
   let refundStatus="succeeded";
   let refundIdSuffix="";
+  let refundIdPrefix="re";
   async function checkout(requestId="same-request"){return createStripeCheckout({userId,requestId,locale:"en"},db!,stripe,now)}
   function pay(sessionId:string){
     const s=sessions.get(sessionId)!;
@@ -58,12 +60,52 @@ describe.skipIf(!db)("Stripe PostgreSQL order and entitlement boundaries",()=>{
   it("creates one account-bound server-priced order and one Checkout session under concurrent retries",async()=>{
     const [a,b]=await Promise.all([checkout(),checkout()]);expect(a).toEqual(b);expect(requests).toHaveLength(1);
     expect(await db!.paymentOrder.count()).toBe(1);expect(await db!.membershipGrant.count()).toBe(0);
-    expect(requests[0]).toMatchObject({mode:"payment",client_reference_id:a.orderId,line_items:[{quantity:1,price_data:{currency:"cny",unit_amount:39900}}]});
+    expect(requests[0]).toMatchObject({mode:"payment",client_reference_id:a.orderId,
+      payment_method_options:{wechat_pay:{client:"web"}},
+      line_items:[{quantity:1,price_data:{currency:"cny",unit_amount:39900}}]});
+    expect(requests[0]).not.toHaveProperty("payment_method_types");
     const o=await db!.paymentOrder.findUniqueOrThrow({where:{id:a.orderId}});expect(o.paymentDataConsentAt).toEqual(now);expect(o.testPayment).toBe(true);
   });
   it("does not grant on an unpaid session or a browser return",async()=>{
     const r=await checkout();await reconcileStripeOrder(r.orderId,{},db!,stripe,now);
     expect(await db!.membershipGrant.count()).toBe(0);expect((await db!.membership.findUniqueOrThrow({where:{userId}})).plan).toBe("trial");
+  });
+  it("waits for a confirmed WeChat payment, grants once and waits for its asynchronous refund",async()=>{
+    const result=await checkout("wechat-qr");
+    const order=await db!.paymentOrder.findUniqueOrThrow({where:{id:result.orderId}});
+    const session=sessions.get(order.checkoutSessionId!)!;
+    session.payment_intent={id:`pi_${session.id}`,status:"requires_action",amount:39900,amount_received:0,
+      currency:"cny",livemode:false,metadata:session.metadata,latest_charge:null} as Stripe.PaymentIntent;
+    await reconcileStripeOrder(order.id,{},db!,stripe,now);
+    expect(await db!.membershipGrant.count()).toBe(0);
+
+    session.status="complete";
+    (session.payment_intent as Stripe.PaymentIntent).status="processing";
+    await reconcileStripeOrder(order.id,{event:{id:"evt_wechat_processing",type:"checkout.session.completed"}},db!,stripe,now);
+    expect(await db!.membershipGrant.count()).toBe(0);
+    expect((await db!.paymentOrder.findUniqueOrThrow({where:{id:order.id}})).status).toBe("pending");
+
+    pay(session.id);
+    charge(session.id).payment_method_details={type:"wechat_pay",wechat_pay:{}} as Stripe.Charge.PaymentMethodDetails;
+    const success={id:"evt_wechat_paid",type:"checkout.session.async_payment_succeeded"};
+    await reconcileStripeOrder(order.id,{event:success},db!,stripe,now);
+    const grant=await db!.membershipGrant.findUniqueOrThrow({where:{orderId:order.id}});
+    await reconcileStripeOrder(order.id,{event:success},db!,stripe,now);
+    expect(await db!.membershipGrant.count({where:{orderId:order.id}})).toBe(1);
+    expect(await db!.stripeEventReceipt.count({where:{id:success.id}})).toBe(1);
+
+    // The real WeChat sandbox refund uses pyr_, unlike the card refund re_.
+    refundIdPrefix="pyr";
+    charge(session.id).amount_refunded=39900;refundStatus="pending";
+    await reconcileStripeOrder(order.id,{event:{id:"evt_wechat_refund_pending",type:"refund.updated"}},db!,stripe,now);
+    expect((await db!.membershipGrant.findUniqueOrThrow({where:{id:grant.id}})).revokedAt).toBeNull();
+    expect((await db!.paymentOrder.findUniqueOrThrow({where:{id:order.id}})).refundedAmountFen).toBe(0);
+
+    refundStatus="succeeded";
+    await reconcileStripeOrder(order.id,{event:{id:"evt_wechat_refunded",type:"refund.updated"}},db!,stripe,now);
+    expect((await db!.membershipGrant.findUniqueOrThrow({where:{id:grant.id}})).revokedAt).not.toBeNull();
+    expect((await db!.membership.findUniqueOrThrow({where:{userId}})).plan).toBe("trial");
+    expect((await db!.paymentOrder.findUniqueOrThrow({where:{id:order.id}})).refundedAmountFen).toBe(39900);
   });
   it("grants once under concurrent distinct notifications, keeping the trial and extending three calendar months",async()=>{
     const r=await checkout();const o=await db!.paymentOrder.findUniqueOrThrow({where:{id:r.orderId}});pay(o.checkoutSessionId!);
@@ -84,6 +126,12 @@ describe.skipIf(!db)("Stripe PostgreSQL order and entitlement boundaries",()=>{
     const o=await paid();charge(o.checkoutSessionId!).amount_refunded=10000;
     const result=await reconcileStripeOrder(o.id,{},db!,stripe,now);expect(result).toMatchObject({refundedAmountFen:10000,reviewRequired:true});
     expect((await db!.membershipGrant.findUniqueOrThrow({where:{orderId:o.id}})).revokedAt).toBeNull();
+  });
+  it("rejects an unknown refund identifier without changing paid access",async()=>{
+    const o=await paid();charge(o.checkoutSessionId!).amount_refunded=39900;refundIdPrefix="unexpected";
+    await expect(reconcileStripeOrder(o.id,{},db!,stripe,now)).rejects.toThrow("Invalid canonical refund");
+    expect((await db!.membershipGrant.findUniqueOrThrow({where:{orderId:o.id}})).revokedAt).toBeNull();
+    expect((await db!.paymentOrder.findUniqueOrThrow({where:{id:o.id}})).refundedAmountFen).toBe(0);
   });
   it.each(["pending","failed"])("does not revoke access for a %s refund",async status=>{
     const o=await paid();charge(o.checkoutSessionId!).amount_refunded=39900;refundStatus=status;

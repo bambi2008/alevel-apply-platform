@@ -4,7 +4,7 @@ import narrative from "@/data/public-copy/about-v5.json";
 import { seasonPassOffer } from "@/lib/membership/config";
 import { CompanyDisclosure } from "@/components/company-disclosure";
 
-// Exact supplied v5 narrative. Keep the price-review draft out of search indexes.
+// Owner-approved narrative; retain the existing noindex policy.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

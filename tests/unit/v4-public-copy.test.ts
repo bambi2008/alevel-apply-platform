@@ -5,13 +5,15 @@ import narrative from "../../data/public-copy/about-v5.json";
 import { StaticProse } from "../../components/static-prose";
 import { seasonPassOffer } from "../../lib/membership/config";
 
-describe("v4 owner-supplied public prose", () => {
-  it("renders both supplied narratives, preserving only the authorized price review markers", () => {
+describe("owner-supplied public prose", () => {
+  it("renders both narratives with the v6 affordability wording and no review markers", () => {
     const zh = renderToStaticMarkup(createElement(StaticProse, { text: narrative.zhCN }));
     const en = renderToStaticMarkup(createElement(StaticProse, { text: narrative.en }));
     expect(zh).toContain("我是一名父亲，清华毕业");
-    expect(zh).toContain("【请 Jose 确认措辞】");
-    expect(en).toContain("[Jose to confirm wording]");
+    expect(zh).toContain("考季卡 3 个月 ¥399，希望这个价格是普通家庭能负担的。");
+    expect(en).toContain("the Exam Season Pass is ¥399 for 3 months — a price we hope ordinary families can afford.");
+    expect(zh).not.toContain("【请 Jose 确认措辞】");
+    expect(en).not.toContain("[Jose to confirm wording]");
     expect(en).not.toMatch(/[\u3400-\u9fff]/u);
     for (const html of [zh, en]) {
       expect(html.match(/<h1/g)).toHaveLength(1);
