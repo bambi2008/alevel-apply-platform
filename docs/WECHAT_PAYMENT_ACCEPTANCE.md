@@ -82,3 +82,9 @@ The owner explicitly authorises committing/pushing and deploying only Beta. The 
 8. Formal production keys/webhook, fresh account readiness, an explicitly authorised rollout and an owner-performed genuine purchase remain separate release gates.
 
 References: [Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment?ui=full-page), [WeChat Pay and asynchronous refunds](https://docs.stripe.com/payments/wechat-pay).
+
+## Production live payments enabled — 2026-12-13
+
+The owner's explicit final activation confirmation supersedes the earlier production-closed checkpoints. Production now runs the verified c31b3bb image with open registration and PAYMENTS_ENABLED=true in live mode. The protected production runtime contains the restricted live key and exact production webhook signing secret; live account, charges/payouts and all ten webhook event types pass canonical readiness checks. Only production app/backup are recreated after a fresh encrypted backup; storage, databases, Caddy and all Beta containers are retained. Public production and Beta health pass.
+
+A separate live preflight Checkout offered card/alipay/wechat_pay/link at CNY399, with WeChat web client configured; it was immediately expired and remains unpaid. No actual live charge or live paid membership has been verified. The owner must complete the real purchase personally before signed paid-order fulfilment, unique membership grant and receipt delivery can be recorded as accepted. AI remains disabled. The bilingual purchase pages expose the correct price/term and two initially unchecked consents, with no overflow at 390/1440px.
